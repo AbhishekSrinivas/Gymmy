@@ -12,7 +12,7 @@ shutil.copytree(src / "res", main / "res", dirs_exist_ok=True)
 
 manifest = main / "AndroidManifest.xml"
 text = manifest.read_text()
-kinds = [("WaterWidget", "water", "Water tap"), ("WaterBarWidget", "waterbar", "Water bar"),
+kinds = [("GlassWidget", "glass", "Water glass"), ("WaterWidget", "water", "Water tap"), ("WaterBarWidget", "waterbar", "Water bar"),
          ("WeekWidget", "week", "Week view"), ("DashboardWidget", "dash", "Dashboard"),
          ("ActionsWidget", "actions", "Quick actions")]
 receivers = "".join(f"""        <receiver android:name=".{cls}" android:label="{label}" android:exported="false">
@@ -22,6 +22,6 @@ receivers = "".join(f"""        <receiver android:name=".{cls}" android:label="{
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/gw_{key}_info" />
         </receiver>
 """ for cls, key, label in kinds)
-if ".WaterWidget" not in text:
+if ".GlassWidget" not in text:
     text = text.replace("</application>", receivers + "    </application>", 1)
     manifest.write_text(text)

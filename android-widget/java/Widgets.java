@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -23,7 +24,7 @@ final class Widgets {
     static final String ACTION = "gw_action";
     static final String WATER = "com.abhishek.gymmy.WATER";
     private static final Class<?>[] ALL = {
-        WaterWidget.class, WaterBarWidget.class, WeekWidget.class, DashboardWidget.class, ActionsWidget.class
+        GlassWidget.class, WaterWidget.class, WaterBarWidget.class, WeekWidget.class, DashboardWidget.class, ActionsWidget.class
     };
     private static final int[] DAYS = {R.id.d0, R.id.d1, R.id.d2, R.id.d3, R.id.d4, R.id.d5, R.id.d6};
     private static final String[] LETTERS = {"M", "T", "W", "Th", "F", "S", "Su"};
@@ -48,6 +49,13 @@ final class Widgets {
         JSONObject days = data.optJSONObject("days");
         String plan = days != null && days.has(today) ? days.optString(today) : "Open Gymmy to sync";
 
+        if (type == GlassWidget.class) {
+            RemoteViews v = views(c, R.layout.gw_glass);
+            v.setImageViewBitmap(R.id.glass, glass(water, goal));
+            v.setContentDescription(R.id.glass, water + " of " + goal + " ml. Tap to add 250 ml.");
+            water(c, v, type, R.id.root, 250);
+            return v;
+        }
         if (type == WaterWidget.class) {
             RemoteViews v = views(c, R.layout.gw_water);
             v.setImageViewBitmap(R.id.ring, ring(water, goal));
@@ -132,6 +140,42 @@ final class Widgets {
             v.setTextColor(DAYS[i], now ? 0xFF0E1205 : st.equals("done") ? 0xFFA9DB43 : 0xFFAAB5BD);
             cal.add(Calendar.DAY_OF_MONTH, 1);
         }
+    }
+
+    /** A tumbler that fills toward the daily goal, with the total underneath. */
+    private static Bitmap glass(int water, int goal) {
+        Bitmap bmp = Bitmap.createBitmap(200, 200, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bmp);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        Path cup = new Path();
+        cup.moveTo(48, 12);
+        cup.lineTo(152, 12);
+        cup.lineTo(136, 152);
+        cup.quadTo(134, 162, 122, 162);
+        cup.lineTo(78, 162);
+        cup.quadTo(66, 162, 64, 152);
+        cup.close();
+        p.setColor(0x331D2A3A);
+        canvas.drawPath(cup, p);
+        float level = Math.min(water, goal) / (float) Math.max(goal, 1);
+        if (level > 0) {
+            canvas.save();
+            canvas.clipPath(cup);
+            p.setColor(0xFF6E9BC7);
+            canvas.drawRect(0, 162 - 144 * level, 200, 170, p);
+            canvas.restore();
+        }
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(8);
+        p.setStrokeJoin(Paint.Join.ROUND);
+        p.setColor(water >= goal ? 0xFFA9DB43 : 0xFFDCEBF8);
+        canvas.drawPath(cup, p);
+        p.setStyle(Paint.Style.FILL);
+        p.setTextAlign(Paint.Align.CENTER);
+        p.setTextSize(32);
+        p.setFakeBoldText(true);
+        canvas.drawText(water + " ml", 100, 196, p);
+        return bmp;
     }
 
     private static Bitmap ring(int water, int goal) {
