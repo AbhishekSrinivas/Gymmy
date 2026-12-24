@@ -49,6 +49,9 @@ jobs:
           mkdir -p android/app/src/main/res/drawable
           cp assets/android/ic_stat_gymmy.xml android/app/src/main/res/drawable/
 
+      - name: Add the home screen widget
+        run: python3 android-widget/install.py
+
       - name: Sync web files into the app
         run: npx cap sync android
 

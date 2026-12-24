@@ -33,7 +33,7 @@ const TOURS={
   {sel:'.animbox',t:'Watch the move',x:'The figure shows the movement and the tag shows which region it works.'},
   {sel:'.gdet',t:'Grip and position',x:'Open this any time to learn how to hold the weight and set your body. Great for beginners.'},
   {sel:'.stepper',t:'Weight and reps',x:'Set the weight and reps for this set. lb and kg are shown side by side.'},
-  {sel:'[data-a=logset]',t:'Log your set',x:'Tap Log set when done. A rest timer starts, and the app moves you to the next set.'},
+  {sel:'[data-a=ctgo]',t:'Count your set',x:'Tap Start and follow the count. The set is saved when it finishes and rest begins. Pause any time.'},
   {sel:'[data-a=pl-swap]',t:'Not feeling a move?',x:'Swap it for a similar one, skip it, or undo your last set.'}
  ],
  morning:[

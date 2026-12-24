@@ -45,6 +45,13 @@ The APK sends workout and water reminders with **Skip today** and **Ignore** but
 
 Add the repository secret `GYMMY_KEYSTORE_B64` (a base64 keystore) so each APK installs over the last one. Without it, the build uses a temporary key. Never commit the keystore.
 
+## Workout tools (build 78)
+
+- Set counter that counts reps or seconds, with pause.
+- One-tap effort rating after each exercise, used to suggest the next weight.
+- Deload week prompt after five hard weeks.
+- Android home screen widget with today's workout and water.
+
 ## Updates
 
 Open the menu and tap **App updates** to check GitHub for a newer version. The app downloads the new web files and applies them when you restart it. It also checks by itself about twice a day when you are online. Your data stays on the phone. If an update fails to start, the app falls back to the version inside the APK.
@@ -89,7 +96,7 @@ The app keeps workouts, profiles, settings and PIN hashes in local storage. The 
 ## To do
 
 - Signed release builds
-- Native haptics and a home screen widget
+- Native haptics
 - Self-hosted sync
 - More legs and glutes sessions and Shred defaults for every program
 

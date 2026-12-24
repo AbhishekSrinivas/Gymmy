@@ -128,13 +128,17 @@ const ACT={
  quit(){const P=UI.play;if(P.quit){UI.play=null;UI.screen=null;releaseLock();render()}else{P.quit=true;render();setTimeout(()=>{if(UI.play){UI.play.quit=false;if(UI.screen==='player')render()}},3000)}},
  grip(v){const st=UI.play.steps[UI.play.i];UI.play.grip[st.id]=v;render()},
  wd(v){stepW(+v);render()},rd(v){UI.play.cur.r=Math.max(0,UI.play.cur.r+ +v);render()},
- logset(){logSet()},
- timer(){const P=UI.play;if(P.tm&&P.tm.end)P.tm=null;else P.tm={end:NOW()+P.cur.r*1000};render()},
+ logset(){ctPause();logSet()},
+ ctgo(){const c=ctState();if(c.on)ctPause();else{if(!c.used&&UI.play.rest)UI.play.rest=null;c.on=true;c.at=NOW();wakeLock()}render()},
+ ctreset(){UI.play.ct=null;render()},ctmode(v){const c=ctState();if(c.mode!==v){UI.play.ct=Object.assign(ctDefault(UI.play.w.blocks[UI.play.steps[UI.play.i].bi]),{mode:v})}render()},
+ cttempo(v){S.set.tempo=+v;if(UI.play.ct)Object.assign(UI.play.ct,{used:0,on:false,last:-1});save();render()},ctsecs(v){S.set.ctSecs=+v;if(UI.play.ct)Object.assign(UI.play.ct,{used:0,on:false,last:-1});save();render()},
+ rate(v){rateSave(v)},ratew(v){rateWeight(+v)},rateskip(){const h=rateHolder();if(h)h.rate=null;render()},
+ dlstart(){S.deload=startOfDay(NOW())+7*DAY;S.deloadEnd=S.deload;save();render();toast('Deload week on')},dlend(){S.deload=0;S.deloadEnd=NOW();save();render()},dlsnooze(){S.deloadSnooze=NOW()+14*DAY;save();render()},
  restadj(v){UI.play.rest.end+=+v*1000;UI.play.rest.total+=+v*1000;render()},restskip(){UI.play.rest=null;render()},
  'pl-swap'(){const P=UI.play,st=P.steps[P.i],ex=EXB[st.id];const alt=swapFor(ex);if(!alt){toast('No swap that fits your equipment');return}
-   P.w.blocks[st.bi].ex[st.ei]=alt.id;P.steps.forEach(s=>{if(s.bi===st.bi&&s.ei===st.ei&&s.id===st.id)s.id=alt.id});initCur();render();toast('Swapped to '+alt.n)},
- 'pl-skip'(){const P=UI.play,st=P.steps[P.i];const j=P.steps.findIndex((s,i)=>i>P.i&&s.bi>st.bi);P.rest=null;if(j<0){finishPlay();return}P.i=j;initCur();render()},
- 'pl-undo'(){const P=UI.play;if(!P.log.length)return;const k=P.log.pop();P.rec[k].pop();P.i=Math.max(0,P.i-1);P.rest=null;initCur();render()},
+   P.w.blocks[st.bi].ex[st.ei]=alt.id;P.steps.forEach(s=>{if(s.bi===st.bi&&s.ei===st.ei&&s.id===st.id)s.id=alt.id});initCur();ctPrefill();render();toast('Swapped to '+alt.n)},
+ 'pl-skip'(){const P=UI.play,st=P.steps[P.i];const j=P.steps.findIndex((s,i)=>i>P.i&&s.bi>st.bi);P.rest=null;if(j<0){finishPlay();return}P.i=j;initCur();ctPrefill();render()},
+ 'pl-undo'(){const P=UI.play;if(!P.log.length)return;const k=P.log.pop();P.rec[k].pop();P.i=Math.max(0,P.i-1);P.rest=null;P.rate=null;initCur();ctPrefill();render()},
  wday(v){UI.wd=+v;render()},
  waterall(){UI.sheet=null;UI.wd=0;UI.prg=Object.assign(UI.prg||{r:12},{water:true});UI.screen='progress';render();setTimeout(()=>{const e=document.getElementById('waterc');if(e)e.scrollIntoView({block:'start'})},60)},
  'water+'(v){const off=UI.sheet==='water'?(UI.wd||0):0;addWater(+v,off);hap(15);const nb=checkBadges();if(UI.sheet==='water'||UI.screen==='finish'||UI.screen==='player'||UI.tab==='home')render();toast(off?`+${v} ml added to ${off===1?'yesterday':fmtDate(NOW()-off*DAY)}`:`+${v} ml, ${waterToday()} ml today`);if(nb.length)setTimeout(()=>toast('Milestone: '+nb[0][1]),1800)},
@@ -291,7 +295,7 @@ document.addEventListener('input',e=>{
   if(k==='sq'){UI.lib.sq=v;const b=$('#libbody');if(b)b.innerHTML=libBody();return}
   if(k==='pq'){UI.picker.q=v;const box=$('#pklist');if(box){const tmp=document.createElement('div');tmp.innerHTML=pickerView();const nb=tmp.querySelector('#pklist');if(nb)box.innerHTML=nb.innerHTML}return}
   if(k==='w'){const n=parseFloat(v);if(!isNaN(n)){UI.play.cur.w=S.set.units==='lb'?n/KG:n;const s=$('#wsub');if(s)s.textContent=S.set.units==='lb'?kgr(UI.play.cur.w)+' kg':lb(UI.play.cur.w)+' lb'}return}
-  if(k==='r'){const n=parseInt(v);if(!isNaN(n))UI.play.cur.r=n;return}
+  if(k==='r'){const n=parseInt(v);if(!isNaN(n))UI.play.cur.r=n;ctPaint();return}
   if(k==='uname'){UI.uname=v;const x=U.list.find(y=>y.id===UI.uview);const er=nameErr(v,x&&x.id);const e=$('#uerr');if(e)e.textContent=er;const b=$('#usave');if(b)b.disabled=!uCanSave();return}
   if(k==='remCount'){S.set.remCount=+v;save();return}
   if(k==='remTime'||k==='wake'||k==='sleep'){S.set[k]=v;save();return}
@@ -300,7 +304,6 @@ document.addEventListener('input',e=>{
 setInterval(()=>{
   const P=UI.play;
   if(P&&P.rest){const left=P.rest.end-NOW();const rt=$('#rt');if(left<=0){hap([200,80,200]);beep();P.rest=null;if(UI.screen==='player')render()}else{if(rt)rt.textContent=fmtT(left);const rb=$('#rbar');if(rb)rb.style.width=Math.min(100,Math.round((1-left/P.rest.total)*100))+'%'}}
-  if(P&&P.tm&&P.tm.end){const left=P.tm.end-NOW();const el=$('#tmr');if(left<=0&&!P.tm.done){P.tm.done=true;hap([200,80,200]);beep();if(el)el.textContent='00:00'}else if(el&&!P.tm.done)el.textContent=fmtT(left)}
 },250);
 const REM={day:'',shown:new Set()};
 function hm(s){const [h,m]=s.split(':').map(Number);return h*60+m}

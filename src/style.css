@@ -648,3 +648,12 @@ html[data-gm=dark] .tabs button.on .dic,html[data-gm=dark] .seg button.on .dic{c
 .tabs button.on .dic svg,.seg button.on .dic svg{stroke:currentColor}
 .ibtn.updot{position:relative}
 .ibtn.updot::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#A9DB43}
+/* Set counter */
+.ctbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 8px;border-radius:7px;border:1px solid rgba(127,140,150,.28);background:rgba(127,140,150,.08)}
+.ctbox.run{border-color:#A9DB43;background:rgba(169,219,67,.14)}
+#ctn{font-family:'Barlow Condensed',Lexend,sans-serif;font-weight:700;font-size:84px;line-height:1;font-variant-numeric:tabular-nums}
+#cts{font-size:13px;color:var(--mut)}
+/* Player: counter first on phones. Home: long body-part words stay whole. */
+.plR>*{order:1}
+.plL>*{order:2}
+@media (max-width:600px){.hm>.hero.hasfig .big{font-size:clamp(30px,11vw,48px)}}

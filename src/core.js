@@ -16,7 +16,7 @@ const DEFAULT_STATE=()=>({v:1,onboarded:false,goal:'bulk',mode:'gym',profile:'gy
  profiles:{gym:{name:'Gym',items:GYM_DEFAULT.slice()},home:{name:'Home',items:HOME_DEFAULT.slice()}},
  program:null,custom:null,plan:null,logs:[],water:[],waterGoal:1000,bottles:[150,250,500,750],
  away:[],morn:[],mornPick:null,favs:[],tour:{},dayW:{},sched:null,schedAsked:false,modeDay:'',pausedUntil:0,prs:{},badges:[],soreness:{},bandTests:[],customSessions:[],
- set:{theme:'auto',mornMin:10,units:'lb',tone:'funny',roast:true,guard:true,sens:'normal',celebrate:true,haptics:true,sound:false,remWorkout:true,remTime:'18:30',remLate:true,remWater:true,remCount:4,wake:'07:00',sleep:'22:30',nudges:true,recHrs:{}}});
+ set:{theme:'auto',mornMin:10,units:'lb',tone:'funny',roast:true,guard:true,sens:'normal',celebrate:true,haptics:true,tempo:3,ctSecs:40,sound:false,remWorkout:true,remTime:'18:30',remLate:true,remWater:true,remCount:4,wake:'07:00',sleep:'22:30',nudges:true,recHrs:{}}});
 let S;
 function migrate(){if(S&&!S.eqv&&S.profiles&&S.profiles.home&&Array.isArray(S.profiles.home.items)){['boardcord','abroller'].forEach(k=>{if(!S.profiles.home.items.includes(k))S.profiles.home.items.push(k)});S.eqv=1}}
 const GKEY=()=>'gymmy.goal.'+U.cur;
@@ -187,7 +187,7 @@ function adaptW(w){
 function setCustom(w){S.custom={date:dkey(NOW()),w};save()}
 /* ===== Logs, volumes, PRs ===== */
 const e1rm=(w,r)=>w*(1+r/30);
-function lastPerf(id){for(let i=S.logs.length-1;i>=0;i--){const e=S.logs[i].ex.find(x=>x.id===id);if(e&&e.sets.length)return e.sets[e.sets.length-1]}return null}
+function lastPerf(id){for(let i=S.logs.length-1;i>=0;i--){if(S.logs[i].deload)continue;const e=S.logs[i].ex.find(x=>x.id===id);if(e&&e.sets.length)return e.sets[e.sets.length-1]}return null}
 function weekCounts(t){ // times each muscle trained in the week of t
   const m0=mondayOf(t), c={}; 
   S.logs.filter(l=>l.t>=m0&&l.t<m0+7*DAY).forEach(l=>{const seen=new Set();l.ex.forEach(e=>{const ex=EXB[e.id];if(!ex||!e.sets.length)return;seen.add(ex.p[0]);});

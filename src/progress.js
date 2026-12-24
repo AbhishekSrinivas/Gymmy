@@ -62,6 +62,7 @@ function finishView(){
   ${F.nb.length?`<div class="card"><div style="font-weight:700;margin-bottom:6px">${ico('trophy',18,'#4E7A12')} Milestones unlocked</div>${F.nb.map(b=>`<div style="padding:2px 0"><b>${b[1]}</b> <span class="sub">${b[2]}</span></div>`).join('')}</div>`:''}
   ${F.hist?'':`<div class="card row"><span style="font-size:13px" class="sp1">Replenish: ${waterToday()} of ${S.waterGoal} ml today</span><button class="btn out sm" style="width:auto;padding:0 14px" data-a="water+" data-v="250">+250 ml</button></div>
   <button class="btn out" data-a="progfin">${ico('chart',18)} See my progress</button>`}
+  ${F.hist?'':rateCard(F.rate)}
   <button class="btn" data-a="${F.hist?'histback':'finishdone'}">${F.hist?'Back to progress':'Done'}</button></div>${S.set.celebrate&&!F.hist?confetti():''}`;
 }
 /* --- cardio finish summary --- */

@@ -4,9 +4,10 @@ function repDefault(s){const m=String(s).match(/(\d+)\s*-\s*(\d+)/);if(m)return 
 const isTimed=(b)=>!!b.hold||b.timed||/sec/.test(String(b.reps));
 function stepsOf(w){const st=[];w.blocks.forEach((b,bi)=>{for(let s=0;s<b.sets;s++)b.ex.forEach((id,ei)=>st.push({bi,s,ei,id,grp:b.ex.length}))});return st}
 function startPlay(w){
+  w=dlApply(w);
   const steps=stepsOf(w);
   UI.play={w,steps,i:0,rec:{},start:NOW(),rest:null,cur:null,quit:false,grip:{},log:[]};
-  initCur();UI.screen='player';wakeLock();render();
+  initCur();ctPrefill();UI.screen='player';wakeLock();render();
 }
 function initCur(){
   const P=UI.play,st=P.steps[P.i];if(!st)return;const b=P.w.blocks[st.bi];const ex=EXB[st.id];
@@ -28,7 +29,7 @@ function playView(){
   const rest=P.rest&&P.rest.end>NOW();
   const nextSt=P.steps[P.i+1];
   return `<div class="top"><button class="btn ghost" style="width:auto;padding:0 6px;height:40px" data-a="quit">${P.quit?'Tap again to quit':'Quit'}</button><div class="sp1" style="text-align:center" class="sub"><div class="sub">${esc(P.w.title)}</div></div><div style="font-weight:700;font-size:13px">${st.bi+1} of ${P.w.blocks.length}</div></div>
-  <div class="stack"><div class="prog">${segs}</div>
+  <div class="stack"><div class="prog">${segs}</div>${rateCard(P.rate)}
   <div class="big2">${esc(ex.n)}</div>
   ${st.grp>1?`<div class="note g">${st.grp===2?'Superset':'Giant set'}: ${b.ex.map((id,k)=>k===st.ei?`<b>${esc(exName(id))}</b>`:esc(exName(id))).join(' then ')}</div>`:''}
   <div class="pl2"><div class="plL">${visual(ex)}
@@ -39,14 +40,7 @@ function playView(){
   ${b.note?`<div class="note g">${esc(b.note)}</div>`:''}
   ${b.tech&&lastSet&&P.w.techNote?`<div class="note">Last set: ${esc(P.w.techNote)}</div>`:''}
   </div><div class="plR">${rest?`<div class="restp"><div class="row"><div class="sp1"><div style="font-size:12px;color:#9AA6B2">REST</div><div class="t" id="rt">${fmtT(P.rest.end-NOW())}</div></div><button class="chip" style="background:#1D2126;color:#fff;border-color:#2C3036" data-a="restadj" data-v="-15">-15s</button><button class="chip" style="background:#1D2126;color:#fff;border-color:#2C3036" data-a="restadj" data-v="15">+15s</button><button class="chip on" data-a="restskip">Skip</button></div>${P.rest.next?(/next/i.test(P.rest.next)?`<button class="chip on nxtb" style="margin-top:8px" data-a="pl-skip">${esc(P.rest.next)} ${ico('chev',12)}</button>`:`<div style="font-size:13px;color:#C8F169;margin-top:6px">${esc(P.rest.next)}</div>`):''}${P.rest.burst?`<div style="font-size:13px;color:#fff;margin-top:6px">Burst: 30 seconds of ${esc(P.rest.burst)} before the next set.</div>`:''}<div class="bar" style="margin-top:8px;background:#2C3036"><i id="rbar" style="width:0%;background:#C8F169"></i></div></div>`:''}
-  <div class="card stack">
-   <div class="row"><b class="sp1">Set ${st.s+1} of ${b.sets}</b><span class="sub">${lp?'Last time: '+fmtW(lp.w,true)+' x '+lp.r:'First time, set your starting weight'}</span></div>
-   <div class="g2">
-    ${ex.eq==='bw'&&!lp?`<div><div class="sub">Added weight</div><div class="stepper"><button data-a="wd" data-v="-1" aria-label="Less weight">-</button><input id="winp" inputmode="decimal" value="${wv}" data-in="w"><button data-a="wd" data-v="1" aria-label="More weight">+</button></div><div class="sub" id="wsub">${lbm?kgr(P.cur.w)+' kg':lb(P.cur.w)+' lb'} ${P.cur.w===0?'(bodyweight)':''}</div></div>`:`<div><div class="sub">Weight (${lbm?'lb':'kg'})</div><div class="stepper"><button data-a="wd" data-v="-1" aria-label="Less weight">-</button><input id="winp" inputmode="decimal" value="${wv}" data-in="w"><button data-a="wd" data-v="1" aria-label="More weight">+</button></div><div class="sub" id="wsub">${lbm?kgr(P.cur.w)+' kg':lb(P.cur.w)+' lb'}</div></div>`}
-    <div><div class="sub">${timed?'Seconds':'Reps'}</div><div class="stepper"><button data-a="rd" data-v="-1" aria-label="Fewer">-</button><input id="rinp" inputmode="numeric" value="${P.cur.r}" data-in="r"><button data-a="rd" data-v="1" aria-label="More">+</button></div><div class="sub">target ${esc(b.reps)}</div></div>
-   </div>
-   ${timed?`<div class="row"><div class="big2 sp1" id="tmr">${P.tm&&P.tm.end?fmtT(P.tm.end-NOW()):fmtT(P.cur.r*1000)}</div><button class="btn out sm" style="width:auto;padding:0 18px" data-a="timer">${P.tm&&P.tm.end?'Reset':'Start timer'}</button></div>`:''}
-   <button class="btn" data-a="logset">Log set</button></div>
+  ${ctCard(P,st,b,ex,lp,wv,lbm,timed)}
   <div class="row"><button class="btn out sm" style="flex:1" data-a="pl-swap">${ico('swap',16)} Swap</button><button class="btn out sm" style="flex:1" data-a="pl-skip">Skip move</button><button class="btn out sm" style="flex:1" data-a="pl-undo" ${P.log.length?'':'disabled'}>Undo set</button></div>
   <div class="row"><button class="btn out sm" style="flex:1" data-a="water+" data-v="250">${ico('glass',16,'#3D6FA0')} +250 ml</button>${(()=>{const nx=P.steps.find((x,i)=>i>P.i&&x.bi>st.bi);return nx?`<button class="btn out sm nxtb" style="flex:1.4" data-a="pl-skip">Next: ${esc(exName(nx.id))} ${ico('chev',14)}</button>`:'<div class="sub sp1" style="text-align:right">Last exercise</div>'})()}</div></div></div></div>`;
 }
@@ -57,7 +51,8 @@ function logSet(){
   const rec={w:P.cur.w,r:P.cur.r};if(b.tech&&lastSet)rec.tech=true;if(P.grip[st.id])rec.g=P.grip[st.id];
   (P.rec[key]=P.rec[key]||[]).push(rec);P.log.push(key);
   hap([45,30,45]);
-  P.i++;P.tm=null;
+  if(lastSet)P.rate={id:st.id,key,w:rec.w,r:rec.r};
+  P.i++;
   if(P.i>=P.steps.length){finishPlay();return}
   const nx=P.steps[P.i];
   // rest rules
@@ -65,7 +60,7 @@ function logSet(){
   if(st.ei<st.grp-1){secs=10;next='Switch to '+exName(nx.id)}
   else{secs=b.rest||60;if(nx&&nx.bi!==st.bi)next='Up next: '+exName(nx.id);if(b.burst)burst=b.burst}
   P.rest={end:NOW()+secs*1000,total:secs*1000,next,burst};
-  initCur();render();
+  initCur();ctPrefill();render();
 }
 function finishPlay(){
   const P=UI.play;const exs=[];
@@ -73,13 +68,14 @@ function finishPlay(){
   const dur=Math.max(1,Math.round((NOW()-P.start)/60000));
   const prs=[];
   exs.forEach(e=>{let best=0;e.sets.forEach(s=>{if(s.w>0)best=Math.max(best,e1rm(s.w,s.r))});if(best>0){const prev=S.prs[e.id];if(prev&&best>prev*1.0001&&!prs.includes(e.id))prs.push(e.id);if(!prev||best>prev)S.prs[e.id]=best}});
-  const log={t:NOW(),title:P.w.title,parts:P.w.parts,kind:P.w.kind,mode:effMode(),goal:S.goal,dur,ex:exs,pr:prs,prog:!!P.w.prog};
+  const log={t:NOW(),title:P.w.title,parts:P.w.parts,kind:P.w.kind,mode:effMode(),goal:S.goal,dur,ex:exs,pr:prs,prog:!!P.w.prog,deload:dlOn()||undefined};
   S.logs.push(log);
   if(P.w.prog&&S.program)S.program.pos++;
   if(S.custom)S.custom=null;
   const nb=checkBadges();
   save();
   UI.fin={log,prs,nb,vol:exs.reduce((a,e)=>a+e.sets.reduce((b,s)=>b+s.w*s.r,0),0),sets:exs.reduce((a,e)=>a+e.sets.length,0)};
+  if(P.rate){const e=exs.find(x=>x.id===P.rate.id);if(e)UI.fin.rate=P.rate}
   UI.play=null;UI.screen='finish';releaseLock();hap([60,40,60]);render();
 }
 function confetti(){const cols=['#C8F169','#0E0F11','#3D6FA0','#F0B84A','#86AE2B'];let h='<div class="conf" aria-hidden="true">';for(let i=0;i<46;i++){h+=`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*0.8).toFixed(2)}s;animation-duration:${(2+Math.random()*1.6).toFixed(2)}s"></i>`}return h+'</div>'}

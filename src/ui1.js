@@ -118,7 +118,7 @@ function homeView(){
   const wt=waterToday(),pct=Math.min(100,Math.round(wt/S.waterGoal*100));
   const sw=streakWeeks();
   const full=`${header(greeting(),S.logs.length?`${sw} week streak`:'Let us get started',`<div style="display:flex;align-items:center;gap:6px"><span class="pill">${S.goal==='bulk'?'Bulk':S.goal==='shred'?'Shred':'Maintain'}</span><button class="mswitch ${effMode()==='home'?'home':''}" data-a="mflip" role="switch" aria-checked="${effMode()==='home'}" aria-label="Gym or home mode"><i></i><span>Gym</span><span>Home</span></button></div>`,`<button data-a="sheet" data-v="users" aria-label="Profile: ${esc(curUser().name)}" style="border-radius:50%;box-shadow:0 0 0 2px #fff">${avatar(curUser(),userIdx(curUser()),38)}</button>`)}
-  <div class="stack hm">${weekStrip()}${mornCard()}${heroCard()}
+  <div class="stack hm">${weekStrip()}${mornCard()}${dlCard()}${heroCard()}
   ${n?`<div class="tl ${n.k==='roast'?'roast':n.k==='away'?'away':''}">${esc(n.t)}</div>`:''}
   <div class="g2">
    <button class="mini" data-a="screen" data-v="summary"><div class="t"><span class="ic" style="background:var(--ink)">${ico('chart',18,'#C8F169')}</span><b>Summary</b>${ico('chev',16,'#9AA9B4')}</div><div class="v">${wLogs} of ${planned}</div><div class="s">sessions, ${(wc.quads||0)+(wc.hams||0)+(wc.glutes||0)>0?'legs trained':'legs 0x so far'}</div></button>
@@ -195,7 +195,7 @@ function homeLand(full,n){
   const ghost=btns.filter(x=>x.indexOf('ghost')>=0).join('');
   const prog=`<button class="mini lprog" data-a="screen" data-v="progress"><div class="t"><span class="ic" style="background:#EEF3E1">${ico('chart',18,'#4E7A12')}</span><b>Progress</b>${ico('chev',16,'#9AA9B4')}</div><div class="v">${progHomeLine()}</div><div class="s">Workouts per week, last 8 weeks</div><div class="lchart">${progHomeSpark(320,110)}</div></button>`;
   return `${head}<div class="hl">
-   ${mornCard()}
+   ${mornCard()}${dlCard()}
    <div class="lhero">${heroBody}</div>
    <div class="lact">${main}${sp?sp.replace('class="spill"','class="btn out lstr"'):''}${ghost}${weekStrip()}</div>
    ${n?`<div class="tl lnote ${n.k==='roast'?'roast':n.k==='away'?'away':''}">${esc(n.t)}</div>`:''}
