@@ -44,6 +44,11 @@ jobs:
           MANIFEST=android/app/src/main/AndroidManifest.xml
           sed -i 's#<application#<uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <application#' "$MANIFEST"
 
+      - name: Notification icon
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cp assets/android/ic_stat_gymmy.xml android/app/src/main/res/drawable/
+
       - name: Sync web files into the app
         run: npx cap sync android
 

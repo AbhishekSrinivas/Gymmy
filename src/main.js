@@ -11,19 +11,25 @@ function view(){
 let ARMED=false,EXITT=0;
 function arm(){try{if(!ARMED&&S.onboarded){history.pushState({g:1},'');ARMED=true}}catch(e){}}
 ['pointerdown','touchstart','keydown','click'].forEach(ev=>document.addEventListener(ev,arm,true));
-window.addEventListener('popstate',()=>{
-  ARMED=false;
+/* One step back. Returns false when there is nothing left to go back to, so the app may close. */
+function stepBack(){
+  if(UI.tour){ACT.tourskip();return true}
+  if(!S.onboarded){if(UI.ob.step>0){UI.ob.step--;render();return true}return false}
   if(UI.sheet){UI.sheet=null;UI.picker=null}
   else if(UI.drawer)UI.drawer=false;
   else if(UI.screen==='player'||UI.screen==='morning'){toast('Tap Quit to leave')}
   else if((UI.screen==='finish'||UI.screen==='cfinish')&&UI.fin&&UI.fin.hist){UI.fin=null;UI.screen='progress'}
   else if(UI.screen==='finish'||UI.screen==='cfinish'){UI.fin=null;UI.screen=null;UI.tab='home'}
-  else if(UI.screen){ACT.back();arm();return}
+  else if(UI.screen){ACT.back();return true}
   else if(UI.tab!=='home')UI.tab='home';
   else if(NOW()-EXITT>2500){EXITT=NOW();toast('Back again to exit',2300)}
-  else{return}
-  arm();render();
-});
+  else return false;
+  render();return true;
+}
+window.addEventListener('popstate',()=>{ARMED=false;if(stepBack())arm()});
+/* Android app: the hardware button and the back gesture arrive through Capacitor, not through browser history. */
+try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+  if(IS_NATIVE&&A)A.addListener('backButton',()=>{if(!stepBack())A.exitApp()})}catch(e){}
 let _lastKey='';
 /* Renders never fire while a finger or mouse is down: a rebuild between press and release would swallow the tap (this made Create profile fail at random). */
 let _pd=false,_rq=false;
@@ -95,7 +101,7 @@ const ACT={
  'prog-start'(v){const P=PROGRAMS.find(p=>p.id===v);S.program={id:v,pos:0,started:NOW()};S.goal=P.goal;rememberGoal();S.custom=null;save();render();toast('Program started. It sets your week now.')},
  foctog(v){const a=UI.focus.sel;const i=a.indexOf(v);i>=0?a.splice(i,1):a.push(v);render()},
  fmap(v,e){const k=e.target.closest('[data-k]');if(!k||!KEY_MUSCLES[k.dataset.k])return;const ms=KEY_MUSCLES[k.dataset.k];const a=UI.focus.sel;const all=ms.every(m=>a.includes(m));ms.forEach(m=>{const i=a.indexOf(m);if(all&&i>=0)a.splice(i,1);else if(!all&&i<0)a.push(m)});render()},
- focstrict(){UI.focus.strict=!UI.focus.strict;render()},focback(){UI.focus.back=!UI.focus.back;render()},
+ focstrict(){UI.focus.strict=!UI.focus.strict;render()},focback(){UI.focus.back=!UI.focus.back;render()},focreset(){UI.focus.sel=[];render();toast('Muscle picks cleared')},
  focbuild(){const w=buildFocus();if(!w.blocks.length){toast('No matching moves for your equipment');return}setCustom(w);openPreview(w)},
  'preview-today'(){const w=todayWorkout();if(!w)return;openPreview(w)},
  pmode(v){const el=$('.mtog');if(el)el.classList.toggle('home',v==='home');setTimeout(()=>{S.mode=v;S.modeDay=dkey(NOW());save();if(UI.prev.editing)UI.prev.w.base=null;adaptW(UI.prev.w);if(!UI.prev.w.prog&&S.custom&&S.custom.w&&S.custom.w.id===UI.prev.w.id)setCustom(UI.prev.w);render();toast(v==='home'?'Home mode: swapped to what you have at home':'Gym mode: full equipment')},el?190:0)},
@@ -178,7 +184,7 @@ const ACT={
   S.logs=S.logs.filter(out);S.water=S.water.filter(out);S.morn=(S.morn||[]).filter(out);S.wst=(S.wst||[]).filter(out);if(v==='week')S.plan=null;
   S.prs={};S.logs.forEach(l=>(l.ex||[]).forEach(e=>{let best=0;(e.sets||[]).forEach(s=>{if(s.w>0)best=Math.max(best,e1rm(s.w,s.r))});if(best>0&&(!S.prs[e.id]||best>S.prs[e.id]))S.prs[e.id]=best}));
   save();UI.rsAsk=null;render();toast(v==='day'?'Today was reset':v==='week'?'This week was reset':'This month was reset')},
- otacheck(){otaCheck(false)},otaapply(){otaApply()},
+ otacheck(){otaCheck(false)},notitest(){notiTest()},otaapply(){otaApply()},
  reset(){if(!UI.resetAsk){UI.resetAsk=true;render();return}S=DEFAULT_STATE();save();UI.resetAsk=false;UI.sheet=null;UI.ob={step:0};UI.tab='home';UI.screen=null;render()}
 };
 function sampleData(){
@@ -300,7 +306,7 @@ setInterval(()=>{
 const REM={day:'',shown:new Set()};
 function hm(s){const [h,m]=s.split(':').map(Number);return h*60+m}
 function checkReminders(){
-  if(!S.onboarded||UI.play)return;
+  if(!S.onboarded||UI.play||nPlug())return;
   const d=today();if(REM.day!==d){REM.day=d;REM.shown=new Set()}
   const n=new Date(),mins=n.getHours()*60+n.getMinutes();
   if(activeAway())return;
@@ -317,3 +323,4 @@ render();
 setTimeout(schedAsk,1200);
 setTimeout(checkReminders,2000);
 setTimeout(otaOk,4000);setTimeout(otaAuto,6000);
+notiInit();

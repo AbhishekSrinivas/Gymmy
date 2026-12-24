@@ -86,7 +86,7 @@ function libFocus(){
   const F=UI.focus,sel=new Set(F.sel);
   const c=colorsBy(ms=>ms.some(m=>sel.has(m))?'#86AE2B':NEUT);
   const res=focusResults();
-  return `<div class="card"><div class="row" style="margin-bottom:6px"><div class="sp1" style="font-weight:700">Tap muscles to focus</div><button class="chip sm" data-a="focback">${F.back?'Show front':'Show back'}</button></div>
+  return `<div class="card"><div class="row" style="margin-bottom:6px"><div class="sp1" style="font-weight:700">Tap muscles to focus</div>${F.sel.length?`<button class="chip sm" data-a="focreset">Reset</button>`:''}<button class="chip sm" data-a="focback">${F.back?'Show front':'Show back'}</button></div>
   <div id="fmap" style="max-width:240px;margin:0 auto" data-a="fmap">${figSvg(c,F.back)}</div></div>
   <div class="scrollx">${Object.keys(MUSCLE_LABEL).filter(k=>qm(MUSCLE_LABEL[k])||sel.has(k)).map(k=>chip(MUSCLE_LABEL[k],sel.has(k),'foctog',k)).join('')}</div>
   ${libQ()?(()=>{const m=EX.filter(e=>qm(e.n)).slice(0,12);return m.length?`<div class="sec" style="padding:4px 2px 0">Exercises matching</div><div class="stack">${exList(m)}</div>`:''})():''}

@@ -256,7 +256,7 @@ body{letter-spacing:-.005em}
 /* ===== Motion styles ===== */
 .mrow{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:6px;padding:10px 12px}
 @keyframes mF{from{opacity:0}}
-@keyframes mCas{0%{opacity:0;transform:scale(.86) translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes mCas{0%{opacity:0;transform:scale(.965) translateY(14px)}100%{opacity:1;transform:none}}
 @keyframes mSheetUp{from{transform:translateY(48px);opacity:.3}}
 /* slide */
 /* rise */
@@ -264,8 +264,8 @@ body{letter-spacing:-.005em}
 /* depth */
 /* cascade */
 body[data-motion=cascade] .sheetbg.m-in,body[data-motion=cascade] .drawerbg.m-in{animation:mF .2s}
-body[data-motion=cascade] .sheet.m-in,body[data-motion=cascade] .drawer.m-in{animation:mSheetUp .3s ease-out}
-body[data-motion=cascade] #app.m-in .stack>*:nth-child(-n+10),body[data-motion=cascade] #app.m-in .hm>*:nth-child(-n+10),body[data-motion=cascade] #app.m-in .wkv>*:nth-child(-n+10),body[data-motion=cascade] #app.m-in .top,body[data-motion=cascade] .sheet.m-in .stack>*:nth-child(-n+10),body[data-motion=cascade] .drawer.m-in>*:nth-child(-n+10){animation:mCas .38s cubic-bezier(.34,1.56,.64,1) both}
+body[data-motion=cascade] .sheet.m-in,body[data-motion=cascade] .drawer.m-in{animation:mSheetUp .48s cubic-bezier(.22,1,.36,1)}
+body[data-motion=cascade] #app.m-in .stack>*:nth-child(-n+10),body[data-motion=cascade] #app.m-in .hm>*:nth-child(-n+10),body[data-motion=cascade] #app.m-in .wkv>*:nth-child(-n+10),body[data-motion=cascade] #app.m-in .top,body[data-motion=cascade] .sheet.m-in .stack>*:nth-child(-n+10),body[data-motion=cascade] .drawer.m-in>*:nth-child(-n+10){animation:mCas .56s cubic-bezier(.22,1,.36,1) both}
 body[data-motion=cascade] #app.m-in .stack>*:nth-child(1),body[data-motion=cascade] #app.m-in .hm>*:nth-child(1),body[data-motion=cascade] #app.m-in .wkv>*:nth-child(1),body[data-motion=cascade] .sheet.m-in .stack>*:nth-child(1),body[data-motion=cascade] .drawer.m-in>*:nth-child(1){animation-delay:0.0s}
 body[data-motion=cascade] #app.m-in .stack>*:nth-child(2),body[data-motion=cascade] #app.m-in .hm>*:nth-child(2),body[data-motion=cascade] #app.m-in .wkv>*:nth-child(2),body[data-motion=cascade] .sheet.m-in .stack>*:nth-child(2),body[data-motion=cascade] .drawer.m-in>*:nth-child(2){animation-delay:0.04s}
 body[data-motion=cascade] #app.m-in .stack>*:nth-child(3),body[data-motion=cascade] #app.m-in .hm>*:nth-child(3),body[data-motion=cascade] #app.m-in .wkv>*:nth-child(3),body[data-motion=cascade] .sheet.m-in .stack>*:nth-child(3),body[data-motion=cascade] .drawer.m-in>*:nth-child(3){animation-delay:0.08s}
@@ -334,7 +334,7 @@ html,body{background:radial-gradient(60% 40% at 12% 6%,rgba(200,241,105,.5),tran
  .nav button{flex:1;min-width:0;z-index:1;font-size:12px;gap:4px;padding:8px 0}
  .nav button svg{width:24px;height:24px}
  .nav button.on::before{display:none}
- .npill{display:block;position:absolute;top:0;bottom:0;left:0;width:33.3333%;padding:6px 5px;transform:translateX(calc(var(--npi,1)*100%));transition:transform .42s cubic-bezier(.34,1.3,.5,1),opacity .2s;pointer-events:none;will-change:transform}
+ .npill{display:block;position:absolute;top:0;bottom:0;left:0;width:33.3333%;padding:6px 5px;transform:translateX(calc(var(--npi,1)*100%));transition:transform .55s cubic-bezier(.3,1.18,.4,1),opacity .25s;pointer-events:none;will-change:transform}
  .npill::before{content:"";display:block;height:100%;border-radius:22px;background:var(--tint);box-shadow:var(--tintsh);border:1px solid rgba(255,255,255,.7)}
  .nav button{transition:color .2s}
  #app{padding-bottom:116px}
@@ -385,7 +385,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* settings as bottom sheet */
 .drawer{left:50%;right:auto;top:auto;bottom:0;width:100%;max-width:520px;max-height:88vh;max-height:88dvh;transform:translateX(-50%);border-radius:13px 13px 0 0;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));border-right:none;border-top:1px solid rgba(255,255,255,.85);box-shadow:0 -20px 50px -20px rgba(14,15,17,.4)}
 .drawer::before{content:"";display:block;width:40px;height:5px;border-radius:2px;background:#C7D1D9;margin:0 auto 4px;flex:none}
-body[data-motion=cascade] .drawer.m-in{animation:mDrawerUp .3s ease-out}
+body[data-motion=cascade] .drawer.m-in{animation:mDrawerUp .48s cubic-bezier(.22,1,.36,1)}
 @keyframes mDrawerUp{from{transform:translate(-50%,40px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 /* slim week strip */
 .wk{padding:4px 6px}
@@ -496,7 +496,7 @@ body[data-motion=cascade] .drawer.m-in{animation:mDrawerUp .3s ease-out}
  .nav button{width:100%;height:var(--slot);margin:0;padding:0;flex:none;z-index:1;font-size:12px;gap:4px;justify-content:center}
  .nav button svg{width:24px;height:24px}
  .nav button.on::before{display:none}
- .npill{display:block;position:absolute;left:0;right:0;top:0;width:100%;height:var(--slot);padding:5px 0;transform:translateY(calc(var(--npi,1)*100%));transition:transform .42s cubic-bezier(.34,1.3,.5,1),opacity .2s;pointer-events:none;will-change:transform}
+ .npill{display:block;position:absolute;left:0;right:0;top:0;width:100%;height:var(--slot);padding:5px 0;transform:translateY(calc(var(--npi,1)*100%));transition:transform .55s cubic-bezier(.3,1.18,.4,1),opacity .25s;pointer-events:none;will-change:transform}
  .npill::before{content:"";display:block;height:100%;border-radius:22px;background:var(--tint);box-shadow:var(--tintsh);border:1px solid rgba(255,255,255,.7)}
  #app{padding-bottom:20px}
 }
@@ -604,3 +604,31 @@ html[data-gm=dark] .padwrap{background:transparent}
 html[data-gm=dark] .eq .pic,html[data-gm=dark] .lrow .ic,html[data-gm=dark] .dic.sq{background:rgba(200,241,105,.14)}
 html[data-gm=dark] .eq .pic svg{stroke:#E9F4C8}
 html[data-gm=dark] .btn.out .dic svg,html[data-gm=dark] .btn.out svg{stroke:var(--tx)}
+
+/* ===== Fit rules: boxes grow with their text, nothing leaves its card ===== */
+.sp1,.stack>*,.card,.row>.sp1{min-width:0}
+.chip{max-width:100%}
+.chip.sm{height:auto;min-height:26px;padding:5px 10px;line-height:1.25;white-space:normal;text-align:left;justify-content:flex-start;overflow-wrap:anywhere}
+.chips{min-width:0;max-width:100%}
+.top .sp1{flex:1 1 auto;min-width:88px}
+.top .h1{white-space:normal;overflow-wrap:break-word;line-height:1.15}
+.top .sub{white-space:normal}
+.srow>.row{flex-wrap:wrap;row-gap:8px}
+.srow>.row>b.sp1{flex:1 0 auto}
+.srow .seg.sm{max-width:100%;margin-left:auto}
+.top .sp1{flex:1 1 0}
+@media (max-width:340px){.top{flex-wrap:wrap;row-gap:8px}.top .sp1{flex:1 1 auto}.top>.ibtn:last-child{margin-left:auto}}
+.field,.field input,.field select{min-width:0;max-width:100%}
+.sheet .row>.field{flex:1 1 130px}
+
+/* ===== Fluid motion: pages slide in the direction you move ===== */
+@keyframes pgR{from{opacity:0;transform:translateX(28px)}}
+@keyframes pgL{from{opacity:0;transform:translateX(-28px)}}
+@keyframes pgF{from{opacity:0}}
+#app.m-in.d-fwd,#app.m-in.d-r{animation:pgR .46s cubic-bezier(.22,1,.36,1) backwards}
+#app.m-in.d-back,#app.m-in.d-l{animation:pgL .46s cubic-bezier(.22,1,.36,1) backwards}
+#app.m-in.d-fade{animation:pgF .3s ease-out backwards}
+.btn,.chip,.ibtn,.lrow,.exrow,.mini,.seg button,.tabs button,.nav button{transition:transform .28s cubic-bezier(.3,1.35,.5,1),background-color .25s,color .25s,opacity .25s}
+.btn:active,.chip:active,.ibtn:active,.lrow:active,.exrow:active,.mini:active{transition-duration:.08s}
+.bar>i{transition:width .5s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){#app.m-in,#app.m-in *,.sheet.m-in,.sheet.m-in *,.drawer.m-in,.drawer.m-in *,.npill{animation:none!important;transition:none!important}}

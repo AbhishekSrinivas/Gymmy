@@ -16,7 +16,7 @@ const DEFAULT_STATE=()=>({v:1,onboarded:false,goal:'bulk',mode:'gym',profile:'gy
  profiles:{gym:{name:'Gym',items:GYM_DEFAULT.slice()},home:{name:'Home',items:HOME_DEFAULT.slice()}},
  program:null,custom:null,plan:null,logs:[],water:[],waterGoal:1000,bottles:[150,250,500,750],
  away:[],morn:[],mornPick:null,favs:[],tour:{},dayW:{},sched:null,schedAsked:false,modeDay:'',pausedUntil:0,prs:{},badges:[],soreness:{},bandTests:[],customSessions:[],
- set:{theme:'auto',mornMin:10,units:'lb',tone:'funny',roast:true,guard:true,sens:'normal',celebrate:true,haptics:true,sound:false,remWorkout:true,remTime:'18:30',remWater:true,remCount:4,wake:'07:00',sleep:'22:30',nudges:true,recHrs:{}}});
+ set:{theme:'auto',mornMin:10,units:'lb',tone:'funny',roast:true,guard:true,sens:'normal',celebrate:true,haptics:true,sound:false,remWorkout:true,remTime:'18:30',remLate:true,remWater:true,remCount:4,wake:'07:00',sleep:'22:30',nudges:true,recHrs:{}}});
 let S;
 function migrate(){if(S&&!S.eqv&&S.profiles&&S.profiles.home&&Array.isArray(S.profiles.home.items)){['boardcord','abroller'].forEach(k=>{if(!S.profiles.home.items.includes(k))S.profiles.home.items.push(k)});S.eqv=1}}
 const GKEY=()=>'gymmy.goal.'+U.cur;

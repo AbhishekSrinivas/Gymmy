@@ -3,7 +3,7 @@ import os,re,subprocess,json
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 ex=open('exercises.json').read()
 css=open('style.css').read()
-FILES=['version.js','progs.js','core.js','anim.js','guide.js','gripanim.js','stretch.js','tour.js','ui1.js','ui2.js','ui3.js','progress.js','sched.js','deco.js','sync.js','ota.js','main.js']
+FILES=['version.js','progs.js','core.js','anim.js','guide.js','gripanim.js','stretch.js','tour.js','ui1.js','ui2.js','ui3.js','progress.js','sched.js','deco.js','sync.js','ota.js','notify.js','main.js']
 js='\n'.join(open(f).read() for f in FILES)
 BUILD=int(re.search(r'BUILD=(\d+)',open('version.js').read()).group(1))
 LOADER='''<script>(function(){try{var B=%d,raw=localStorage.getItem("gymmy.ota");if(!raw)return;var o=JSON.parse(raw);
@@ -17,7 +17,7 @@ FONTS="""@font-face{font-family:'DM Sans';font-weight:400;font-style:normal;font
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}"""
 html=f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#F3F6F8">
 <title>Gymmy</title>
 <style>

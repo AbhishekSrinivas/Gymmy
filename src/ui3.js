@@ -191,13 +191,17 @@ function awaySheet(){
   <button class="btn" data-a="away-add">Turn on</button>`);
 }
 function remindSheet(){
-  const s=S.set;
-  return SH('Reminders',`<div class="note g">In this web version reminders appear while Gymmy is open. The Android app version sends real notifications.</div>
+  const s=S.set,native=!!nPlug();
+  const warn=IS_NATIVE&&!native?'<div class="note">Install the newest APK to get phone notifications.</div>':!native?'<div class="note g">In this web version reminders appear while Gymmy is open. The Android app sends real notifications.</div>':NOTI.perm&&NOTI.perm!=='granted'?'<div class="note">Notifications are off. Allow them for Gymmy in Android settings.</div>':'<div class="note g">Notifications arrive even when Gymmy is closed. Each one has Skip today and Ignore.</div>';
+  return SH('Reminders',`${warn}
   <div class="lrow"><div class="sp1"><b>Workout reminder</b><small>Skipped on rest days and away modes</small></div>${toggle(s.remWorkout,'tog','remWorkout')}</div>
   <div class="field"><label for="remt">Time</label><input id="remt" type="time" value="${s.remTime}" data-in="remTime"></div>
-  <div class="lrow"><div class="sp1"><b>Water reminders</b><small>Spaced through your day, quieter once you are on pace</small></div>${toggle(s.remWater,'tog','remWater')}</div>
+  ${native?`<div class="lrow"><div class="sp1"><b>Second nudge</b><small>Two hours later, if you have not trained</small></div>${toggle(s.remLate,'tog','remLate')}</div>`:''}
+  <div class="sec">Message style</div><div class="seg">${[['funny','Puns'],['plain','Plain']].map(([k,l])=>`<button class="${(s.nudges&&s.tone==='funny'?'funny':'plain')===k?'on':''}" data-a="tone" data-v="${k}">${l}</button>`).join('')}</div>
+  <div class="lrow"><div class="sp1"><b>Water reminders</b><small>Spaced through your day, skipped when you are on pace</small></div>${toggle(s.remWater,'tog','remWater')}</div>
   <div class="g2"><div class="field"><label for="wake">Wake</label><input id="wake" type="time" value="${s.wake}" data-in="wake"></div><div class="field"><label for="slp">Sleep</label><input id="slp" type="time" value="${s.sleep}" data-in="sleep"></div></div>
-  <div class="field"><label>Water reminders per day: ${s.remCount}</label><input type="range" min="2" max="8" value="${s.remCount}" data-in="remCount" style="height:30px"></div>`);
+  <div class="field"><label>Water reminders per day: ${s.remCount}</label><input type="range" min="2" max="8" value="${s.remCount}" data-in="remCount" style="height:30px"></div>
+  ${native?'<button class="btn out" data-a="notitest">Send a test notification</button>':''}`);
 }
 function prefsSheet(){
   const s=S.set;

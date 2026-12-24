@@ -37,6 +37,10 @@ Download the latest APK from the [releases page](https://github.com/AbhishekSrin
 
 On Android, open the latest release, download `Gymmy.apk`, and allow installs from your browser or file manager when asked. The APK is rebuilt on every push to `main`. It is debug-signed, so installing a new one over the old one keeps your data.
 
+## Notifications (Android)
+
+The APK sends workout and water reminders with **Skip today** and **Ignore** buttons. Set times and message style under Settings, then **Reminders**.
+
 ## Updates
 
 Open the menu and tap **App updates** to check GitHub for a newer version. The app downloads the new web files and applies them when you restart it. It also checks by itself about twice a day when you are online. Your data stays on the phone. If an update fails to start, the app falls back to the version inside the APK.
@@ -81,7 +85,7 @@ The app keeps workouts, profiles, settings and PIN hashes in local storage. The 
 ## To do
 
 - Signed release builds
-- Native haptics, widget and reminder notifications
+- Native haptics and a home screen widget
 - Self-hosted sync
 - More legs and glutes sessions and Shred defaults for every program
 
