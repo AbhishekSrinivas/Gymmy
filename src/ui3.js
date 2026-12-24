@@ -140,24 +140,25 @@ function streakSheet(){
 /* ===== Drawer ===== */
 function drawerView(){
   const pi=S.program&&PROGRAMS.find(p=>p.id===S.program.id);
-  const R=(ic,t,s,a,v='')=>`<button class="lrow" data-a="${a}" data-v="${v}"><span class="ic">${ico(ic,18,'#4E7A12')}</span><div class="sp1"><b>${t}</b><small>${s}</small></div>${ico('chev',16,'#9AA9B4')}</button>`;
+  const R=(ic,t,s,a,v='')=>`<button class="tile" data-a="${a}" data-v="${v}"><span class="ic">${ico(ic,20,'#4E7A12')}</span><b>${t}</b><small>${s}</small></button>`;
   return `<div class="drawerbg" data-a="drawerclose"></div><aside class="drawer" aria-label="Menu"><div class="row"><div class="sp1"><div style="font-family:'Barlow Condensed';font-weight:700;font-size:34px;line-height:1">Gymmy</div><div class="sub">Private, on your device</div></div><button class="ibtn" data-a="drawerclose" aria-label="Close menu">${ico('close')}</button></div>
   <button class="lrow" data-a="sheet" data-v="users">${avatar(curUser(),userIdx(curUser()),34)}<div class="sp1"><b>${esc(curUser().name)}</b><small>Switch, edit or add profiles</small></div>${ico('chev',16,'#9AA9B4')}</button>
   <div class="sec">Goal</div><div class="seg">${[['bulk','Bulk'],['shred','Shred'],['maintain','Maintain']].map(([k,l])=>`<button class="${S.goal===k?'on':''}" data-a="goal" data-v="${k}">${l}</button>`).join('')}</div>
   <div class="sec">Where today</div><div class="seg">${[['gym','Gym'],['home','Home']].map(([k,l])=>`<button class="${effMode()===k?'on':''}" data-a="mode" data-v="${k}">${l}</button>`).join('')}</div>
-  <div class="sec">Setup</div>
-  ${R('chart','Progress and history','Strength, consistency, volume, past workouts','screen','progress')}
-  ${R('gear','Equipment',`${(S.profiles.gym.items.length)} gym items, ${S.profiles.home.items.length} home`,'screen','equip')}
-  ${R('week','Weekly schedule',S.sched?`${S.sched.days.filter(x=>x==='gym').length} gym, ${S.sched.days.filter(x=>x==='home').length} home, ${S.sched.days.filter(x=>x!=='gym'&&x!=='home').length} rest`:'Choose gym days, home days and rest days','schedopen')}
-  ${R('moon','Away modes',(activeAway()?AWAY_LABEL[activeAway().type]+' is on':'Vacation, sick, travel, gym closed'),'sheet','away')}
-  ${R('bell','Reminders',S.set.remWorkout?'Workout at '+S.set.remTime+', water '+S.set.remCount+' a day':'Off','sheet','remind')}
-  ${R('user','Preferences','Units, tone, water goal, celebrations','sheet','prefs')}
-  ${R('bolt','Band strength test','Find the right band for the rep range','sheet','band')}
-  ${R('save','Backup and data','Copy your data out, paste it back in','sheet','backup')}
-  ${R('trash','Reset','Clear a week, a month or everything','sheet','reset')}
-  ${window.claude?'':R('up','App updates',OTA.st==='ready'?'Update ready, tap to restart':'Check GitHub for a newer version','sheet','update')}
-  ${IS_NATIVE?'':`<a class="lrow" href="${APK_URL}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="ic">${ico('save',18,'#4E7A12')}</span><div class="sp1"><b>Download Android APK</b><small>Android only. iPhone and iPad keep using this page.</small></div>${ico('chev',16,'#9AA9B4')}</a>`}
-  ${R('info','Show tips again','Replay the first-time walkthroughs','tipsreset')}
+  <div class="sec">Setup</div><div class="tiles">
+  ${R('chart','Progress','History and volume','screen','progress')}
+  ${R('gear','Equipment',`${S.profiles.gym.items.length} gym, ${S.profiles.home.items.length} home`,'screen','equip')}
+  ${R('week','Schedule',S.sched?`${S.sched.days.filter(x=>x==='gym'||x==='home').length} training days`:'Not set','schedopen')}
+  ${R('moon','Away modes',activeAway()?AWAY_LABEL[activeAway().type]+' is on':'Off','sheet','away')}
+  ${R('bell','Reminders',S.set.remWorkout?'Workout '+S.set.remTime:'Off','sheet','remind')}
+  ${R('user','Preferences','Units, tone, water','sheet','prefs')}
+  ${R('bolt','Band test','Find your band','sheet','band')}
+  ${R('save','Backup','Copy or restore','sheet','backup')}
+  ${R('trash','Reset','Clear data','sheet','reset')}
+  ${window.claude?'':R('up','Updates',OTA.st==='ready'?'Tap to restart':'Check now','sheet','update')}
+  ${IS_NATIVE?'':`<a class="tile" href="${APK_URL}" target="_blank" rel="noopener"><span class="ic">${ico('save',20,'#4E7A12')}</span><b>Android APK</b><small>Android only</small></a>`}
+  ${R('info','Tips','Show again','tipsreset')}
+  </div>
   <div class="sub" style="text-align:center;padding:8px">Everything stays on this device. No accounts, no tracking.</div><div class="sub" style="text-align:center;opacity:.7">Gymmy build ${BUILD}</div></aside>`;
 }
 /* ===== Onboarding / equipment ===== */
