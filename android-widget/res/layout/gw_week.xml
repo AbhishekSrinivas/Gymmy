@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="@drawable/gymmy_widget_bg" android:gravity="center_vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" >
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="THIS WEEK" android:textSize="11sp" android:textColor="#A9DB43" android:layout_weight="1" android:textStyle="bold" /><TextView android:id="@+id/count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="12sp" android:textColor="#AAB5BD" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp" >
+<TextView android:id="@+id/d0" android:layout_width="0dp" android:layout_height="40dp" android:text="-" android:textSize="11sp" android:textColor="#AAB5BD" android:layout_weight="1" android:gravity="center" android:background="@drawable/gw_grey" />
+<TextView android:id="@+id/d1" android:layout_width="0dp" android:layout_height="40dp" android:text="-" android:textSize="11sp" android:textColor="#AAB5BD" android:layout_weight="1" android:gravity="center" android:background="@drawable/gw_grey" android:layout_marginStart="3dp" />
+<TextView android:id="@+id/d2" android:layout_width="0dp" android:layout_height="40dp" android:text="-" android:textSize="11sp" android:textColor="#AAB5BD" android:layout_weight="1" android:gravity="center" android:background="@drawable/gw_grey" android:layout_marginStart="3dp" />
+<TextView android:id="@+id/d3" android:layout_width="0dp" android:layout_height="40dp" android:text="-" android:textSize="11sp" android:textColor="#AAB5BD" android:layout_weight="1" android:gravity="center" android:background="@drawable/gw_grey" android:layout_marginStart="3dp" />
+<TextView android:id="@+id/d4" android:layout_width="0dp" android:layout_height="40dp" android:text="-" android:textSize="11sp" android:textColor="#AAB5BD" android:layout_weight="1" android:gravity="center" android:background="@drawable/gw_grey" android:layout_marginStart="3dp" />
+<TextView android:id="@+id/d5" android:layout_width="0dp" android:layout_height="40dp" android:text="-" android:textSize="11sp" android:textColor="#AAB5BD" android:layout_weight="1" android:gravity="center" android:background="@drawable/gw_grey" android:layout_marginStart="3dp" />
+<TextView android:id="@+id/d6" android:layout_width="0dp" android:layout_height="40dp" android:text="-" android:textSize="11sp" android:textColor="#AAB5BD" android:layout_weight="1" android:gravity="center" android:background="@drawable/gw_grey" android:layout_marginStart="3dp" />
+</LinearLayout>
+<TextView android:id="@+id/plan" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Open Gymmy to sync" android:textSize="14sp" android:textColor="#F2F4F5" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:layout_marginTop="8dp" />
+<TextView android:id="@+id/next" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="12sp" android:textColor="#AAB5BD" android:maxLines="1" android:ellipsize="end" />
+</LinearLayout>

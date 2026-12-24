@@ -50,7 +50,7 @@ Add the repository secret `GYMMY_KEYSTORE_B64` (a base64 keystore) so each APK i
 - Set counter that counts reps or seconds, with pause.
 - One-tap effort rating after each exercise, used to suggest the next weight.
 - Deload week prompt after five hard weeks.
-- Android home screen widget with today's workout and water.
+- Five Android home screen widgets: water tap, water bar, week view, dashboard and quick actions.
 
 ## Updates
 

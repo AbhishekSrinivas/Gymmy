@@ -99,15 +99,39 @@ function dlCard(){
 }
 const dlApply=w=>dlOn()?Object.assign({},w,{blocks:w.blocks.map(b=>Object.assign({},b,{sets:Math.max(Math.min(2,b.sets),b.sets-1),ex:b.ex.slice()}))}):w;
 
-/* ---- Android home screen widget ---- */
-let WG_SIG='';
+/* ---- Android home screen widgets ---- */
+let WG_SIG='',WG_BUSY=false;
 function wgData(){
-  const days={};for(let i=0;i<7;i++){const d=new Date(startOfDay(NOW()));d.setDate(d.getDate()+i);const t=d.getTime()+12*HR;
+  const now=NOW(),days={};for(let i=0;i<7;i++){const d=new Date(startOfDay(now));d.setDate(d.getDate()+i);const t=d.getTime()+12*HR;
     const p=activeAway(t)?[]:plannedParts(t);days[dkey(t)]=logsOn(t).length?'Done. Nice work.':activeAway(t)?'Away mode':p.length?p.map(x=>PART_LABEL[x]).join(' + '):'Rest day'}
-  return {days,wdate:dkey(NOW()),water:waterToday(),goal:S.waterGoal};
+  const m=mondayOf(now),today=startOfDay(now),week=[];
+  for(let i=0;i<7;i++){const d=new Date(m);d.setDate(d.getDate()+i);const t=d.getTime()+12*HR;
+    week.push({d:dkey(t),st:logsOn(t).length?'done':activeAway(t)?'away':!plannedParts(t).length?'rest':startOfDay(t)<today?'miss':'plan'})}
+  let next='';for(let i=1;i<8;i++){const t=today+i*DAY+12*HR,p=activeAway(t)?[]:plannedParts(t);if(p.length){next='Next: '+DAYFULL[wkIdx(t)]+', '+p.map(x=>PART_LABEL[x]).join(' + ');break}}
+  const w=logsOn(now).length?null:todayWorkout(),ex=[];let total=0,mins=0;
+  if(w){mins=estMin(w);w.blocks.forEach(b=>b.ex.forEach(id=>{total++;if(ex.length<3)ex.push({n:exName(id),s:b.sets+' x '+b.reps})}))}
+  return {days,week,next,done:week.filter(x=>x.st==='done').length,planned:basePlanCount(),xdate:dkey(now),ex,more:total-ex.length,mins,wdate:dkey(now),water:waterToday(),goal:S.waterGoal};
 }
-function wgSync(){
-  const C=window.Capacitor;if(!IS_NATIVE||!S||!S.onboarded||!C.nativePromise)return;
-  try{const d=wgData(),sig=JSON.stringify(d);if(sig===WG_SIG)return;WG_SIG=sig;C.nativePromise('GymmyWidget','update',{data:sig}).catch(()=>{})}catch(e){}
+function wgAct(a){
+  if(a==='skip'){notiAction({actionId:'skip',notification:{extra:{}}});return}
+  if(UI.play){UI.screen='player';render();return}
+  UI.tab='home';UI.screen=null;UI.drawer=false;UI.sheet=null;
+  if(a==='stretch'){startMorning();return}
+  if(a==='start'){if(todayWorkout()){ACT['preview-today']();ACT.startplay();return}toast('Nothing planned today. Rest up or pick a workout.')}
+  render();
 }
-setTimeout(wgSync,2000);setInterval(wgSync,5000);
+/* first pick up taps made on the widgets, then send them fresh numbers */
+async function wgSync(){
+  const C=window.Capacitor;if(!IS_NATIVE||WG_BUSY||!S||!S.onboarded||UI.pad||!C.nativePromise)return;WG_BUSY=true;
+  try{
+    const r=await C.nativePromise('GymmyWidget','drain',{})||{};
+    const taps=JSON.parse(r.pending||'[]');
+    if(taps.length){taps.forEach(x=>S.water.push({t:x.t,ml:x.ml}));S.water.sort((a,b)=>a.t-b.t);save();WG_SIG='';render()}
+    if(r.action)wgAct(r.action);
+    const d=wgData(),sig=JSON.stringify(d);
+    if(sig!==WG_SIG){await C.nativePromise('GymmyWidget','update',{data:sig});WG_SIG=sig}
+  }catch(e){}
+  WG_BUSY=false;
+}
+setTimeout(wgSync,900);setInterval(wgSync,4000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(wgSync,250)});

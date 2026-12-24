@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="10dp"
+    android:background="@drawable/gymmy_widget_bg" >
+<ImageView android:id="@+id/ring" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="fitCenter" android:contentDescription="Water today" />
+<TextView android:id="@+id/add250" android:layout_width="match_parent" android:layout_height="40dp" android:text="+250 ml" android:textSize="14sp" android:textColor="#B9DAF7" android:background="@drawable/gw_blue" android:textStyle="bold" android:gravity="center" android:layout_marginTop="6dp" />
+</LinearLayout>

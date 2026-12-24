@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="@drawable/gymmy_widget_bg" android:gravity="center_vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="WATER TODAY" android:textSize="11sp" android:textColor="#A9DB43" android:textStyle="bold" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" >
+<TextView android:id="@+id/amount" android:layout_width="0dp" android:layout_height="wrap_content" android:text="0 of 1000 ml" android:textSize="20sp" android:textColor="#F2F4F5" android:layout_weight="1" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" /><TextView android:id="@+id/oz" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="12sp" android:textColor="#AAB5BD" />
+</LinearLayout>
+<ProgressBar android:id="@+id/bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="8dp" android:progressDrawable="@drawable/gw_bar" android:layout_marginTop="4dp" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp" >
+<TextView android:id="@+id/add250" android:layout_width="0dp" android:layout_height="40dp" android:text="+250 ml" android:textSize="14sp" android:textColor="#B9DAF7" android:background="@drawable/gw_blue" android:textStyle="bold" android:gravity="center" android:layout_weight="1" /><TextView android:id="@+id/add500" android:layout_width="0dp" android:layout_height="40dp" android:text="+500 ml" android:textSize="14sp" android:textColor="#B9DAF7" android:background="@drawable/gw_blue" android:textStyle="bold" android:gravity="center" android:layout_weight="1" android:layout_marginStart="8dp" />
+</LinearLayout>
+</LinearLayout>
