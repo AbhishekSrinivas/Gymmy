@@ -1,5 +1,6 @@
 package com.abhishek.gymmy;
 
+import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
@@ -23,6 +24,7 @@ import org.json.JSONObject;
 final class Widgets {
     static final String ACTION = "gw_action";
     static final String WATER = "com.abhishek.gymmy.WATER";
+    static final String MIDNIGHT = "com.abhishek.gymmy.MIDNIGHT";
     private static final Class<?>[] ALL = {
         GlassWidget.class, WaterWidget.class, WaterBarWidget.class, WeekWidget.class, DashboardWidget.class, ActionsWidget.class
     };
@@ -42,7 +44,23 @@ final class Widgets {
         return Math.max(0, water);
     }
 
+    /** Redraws just after the next midnight, so daily numbers start at zero. No special permission needed. */
+    static void scheduleMidnight(Context c) {
+        Calendar next = Calendar.getInstance();
+        next.add(Calendar.DAY_OF_MONTH, 1);
+        next.set(Calendar.HOUR_OF_DAY, 0);
+        next.set(Calendar.MINUTE, 0);
+        next.set(Calendar.SECOND, 5);
+        Intent intent = new Intent(c, GlassWidget.class);
+        intent.setAction(MIDNIGHT);
+        PendingIntent pi = PendingIntent.getBroadcast(c, 0, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        AlarmManager alarms = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        alarms.setAndAllowWhileIdle(AlarmManager.RTC, next.getTimeInMillis(), pi);
+    }
+
     static void refreshAll(Context c) {
+        scheduleMidnight(c);
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         for (Class<?> type : ALL) {
             for (int id : m.getAppWidgetIds(new ComponentName(c, type))) m.updateAppWidget(id, build(c, type));
