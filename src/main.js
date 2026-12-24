@@ -155,7 +155,6 @@ const ACT={
  'away-end'(){const a=activeAway();if(a){a.end=startOfDay(NOW())-DAY;save()}UI.sheet=null;render()},
  cardiot(v){UI.cardioT=v;render()},
  'cardio-save'(){const m=Math.round(+$('#cmin').value);if(!(m>0)){toast('Enter minutes');return}const km=+$('#cdist').value||0;const t=UI.cardioT||'Run';S.logs.push({t:NOW(),title:'Cardio: '+t,parts:['cardio'],kind:'cardio',mode:S.mode,goal:S.goal,dur:m,ex:[],pr:[],cardio:{type:t,min:m,km}});const nb=checkBadges();save();UI.sheet=null;UI.fin={log:S.logs[S.logs.length-1],nb};UI.screen='cfinish';hap([60,40,60]);render()},
- 'band-add'(){const r=Math.round(+$('#breps').value);if(!(r>0)){toast('Enter your reps');return}S.bandTests.push({name:$('#bname').value||'Band',ex:$('#bex').value,reps:r,verdict:bandVerdict(r),t:NOW()});save();render()},
  wkpart(v){const [i,p]=v.split(':');const plan=S.plan=basePlan().map(a=>a.slice());const a=plan[+i];const k=a.indexOf(p);k>=0?a.splice(k,1):a.push(p);save();render()},
  wkreset(){S.plan=null;save();render()},
  sore(v){S.soreness[v]=S.soreness[v]>NOW()?0:NOW()+24*HR;save();render()},

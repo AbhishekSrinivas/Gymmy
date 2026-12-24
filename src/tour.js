@@ -60,8 +60,7 @@ const TOURS={
  'sheet:prefs':[{t:'Preferences',x:'Units, tone of the reminders and puns, water goal and celebrations.'}],
  'sheet:remind':[{t:'Reminders',x:'Set your workout and water reminders. In the Android app these arrive as real notifications.'}],
  'sheet:away':[{t:'Away modes',x:'Vacation, sick, travel or gym closed. The plan pauses or adapts and nobody gets roasted.'}],
- 'sheet:backup':[{t:'Backup',x:'Copy your data out or paste it back in. Handy for moving a profile to another device.'}],
- 'sheet:band':[{t:'Band strength test',x:'Find which resistance band suits which rep range.'}]
+ 'sheet:backup':[{t:'Backup',x:'Copy your data out or paste it back in. Handy for moving a profile to another device.'}]
 };
 let _tt=null;
 function tourKey(){

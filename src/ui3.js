@@ -152,7 +152,6 @@ function drawerView(){
   ${R('moon','Away modes',activeAway()?AWAY_LABEL[activeAway().type]+' is on':'Off','sheet','away')}
   ${R('bell','Reminders',S.set.remWorkout?'Workout '+S.set.remTime:'Off','sheet','remind')}
   ${R('user','Preferences','Units, tone, water','sheet','prefs')}
-  ${R('bolt','Band test','Find your band','sheet','band')}
   ${R('save','Backup','Copy or restore','sheet','backup')}
   ${R('trash','Reset','Clear data','sheet','reset')}
   ${IS_NATIVE?'':`<a class="tile" href="${APK_URL}" target="_blank" rel="noopener"><span class="ic">${ico('save',20,'#4E7A12')}</span><b>Android APK</b><small>Android only</small></a>`}
@@ -273,16 +272,6 @@ function resetSheet(){
   ${B('month','This month','Clears '+rsLine(mo)+'.',mo.w+mo.h+mo.m)}
   <div class="card stack" style="gap:8px"><div><b>Whole app</b><div class="sub">Erases everything on this profile: history, records, badges, equipment, schedule and settings. You start again from the welcome page.</div></div><button class="btn out" style="color:var(--red)" data-a="reset">${UI.resetAsk?'Tap again to erase everything':'Erase everything'}</button></div>`);
 }
-function bandSheet(){
-  const last=S.bandTests.slice(-3).reverse();
-  return SH('Band strength test',`<div class="sub">Do one set of a move with a band to near failure, then enter your reps. Gymmy tells you how to use that band.</div>
-  <div class="field"><label for="bname">Band (color or name)</label><input id="bname" placeholder="Red, medium"></div>
-  <div class="field"><label for="bex">Move</label><select id="bex">${['Curl','Row','Chest press','Shoulder press','Squat'].map(x=>`<option>${x}</option>`).join('')}</select></div>
-  <div class="field"><label for="breps">Reps to near failure</label><input id="breps" inputmode="numeric" placeholder="e.g. 14"></div>
-  <button class="btn" data-a="band-add">Rate this band</button>
-  ${last.map(b=>`<div class="card"><b>${esc(b.name)}</b> <span class="sub">${esc(b.ex)}, ${b.reps} reps</span><div style="font-size:13px;margin-top:4px">${esc(b.verdict)}</div></div>`).join('')}`);
-}
-function bandVerdict(r){if(r>=25)return 'Too light for strength. Good for warm-ups, rear delts, or use it doubled.';if(r>=16)return 'Light. Great for endurance sets of 15 to 25, or for small muscles.';if(r>=10)return 'Right zone for muscle growth. Use for sets of 10 to 15.';if(r>=6)return 'Heavy. Good for sets of 6 to 10 on this move.';return 'Very heavy for this move. Use it for bigger muscles or choose a lighter band.'}
 const CARDIO_TYPES=['Run','Walk','Bike','Row','Jump rope','HIIT','Swim','Other'];
 function cardioSheet(){
   return SH('Log cardio',`<div class="chips">${CARDIO_TYPES.map(c=>chip(c,(UI.cardioT||'Run')===c,'cardiot',c)).join('')}</div>
@@ -311,7 +300,7 @@ function sheetHtml(){
   const k=UI.sheet;if(!k)return '';
   if(k==='poststr')return postStrSheet();if(k==='water')return waterSheet();if(k==='recovery')return recoverySheet();if(k==='streak')return streakSheet();
   if(k==='users')return usersSheet();if(k==='morning')return mornSheet();if(k==='away')return awaySheet();if(k==='remind')return remindSheet();if(k==='prefs')return prefsSheet();if(k==='backup')return backupSheet();if(k==='reset')return resetSheet();if(k==='update')return updateSheet();
-  if(k==='sched')return schedSheet();if(k==='planadd')return planAddSheet();if(k==='band')return bandSheet();if(k==='cardio')return cardioSheet();if(k==='editweek')return editWeekSheet();if(k==='jump')return jumpSheet();if(k==='swap')return swapSheet();
+  if(k==='sched')return schedSheet();if(k==='planadd')return planAddSheet();if(k==='cardio')return cardioSheet();if(k==='editweek')return editWeekSheet();if(k==='jump')return jumpSheet();if(k==='swap')return swapSheet();
   if(k==='detail')return exDetail(UI.detail);if(k==='picker')return pickerView();
   return '';
 }
