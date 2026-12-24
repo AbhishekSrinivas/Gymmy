@@ -527,6 +527,7 @@ html[data-gm=dark] .wk>div.tod{color:var(--tintink)}
 html[data-gm=dark] .wm.tx{color:#B2BEC8}
 html[data-gm=dark] .wm.fut{background:#5B6770}
 html[data-gm=dark] .bar,html[data-gm=dark] .rbar,html[data-gm=dark] .prog i{background:rgba(255,255,255,.16)}
+html[data-gm=dark] .tcard{background:#1C2126;border:1px solid rgba(255,255,255,.2)}
 html[data-gm=dark] .toast{background:rgba(30,36,41,.95);color:#E7FAB0;border:1px solid rgba(255,255,255,.18)}
 html[data-gm=dark] .exrow .thumb,html[data-gm=dark] .visual,html[data-gm=dark] .animbox{background:rgba(255,255,255,.92)}
 html[data-gm=dark] .st:not(.done):not(.now){background:rgba(255,255,255,.14);color:#D2DBE1}
