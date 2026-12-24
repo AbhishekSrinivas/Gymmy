@@ -41,6 +41,10 @@ On Android, open the latest release, download `Gymmy.apk`, and allow installs fr
 
 The APK sends workout and water reminders with **Skip today** and **Ignore** buttons. Set times and message style under Settings, then **Reminders**.
 
+## Signing
+
+Add the repository secret `GYMMY_KEYSTORE_B64` (a base64 keystore) so each APK installs over the last one. Without it, the build uses a temporary key. Never commit the keystore.
+
 ## Updates
 
 Open the menu and tap **App updates** to check GitHub for a newer version. The app downloads the new web files and applies them when you restart it. It also checks by itself about twice a day when you are online. Your data stays on the phone. If an update fails to start, the app falls back to the version inside the APK.

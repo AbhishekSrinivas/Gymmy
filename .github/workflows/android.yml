@@ -52,6 +52,28 @@ jobs:
       - name: Sync web files into the app
         run: npx cap sync android
 
+      - name: Sign with the permanent key
+        env:
+          KEY_B64: ${{ secrets.GYMMY_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEY_B64" ]; then
+            echo "::warning::GYMMY_KEYSTORE_B64 is not set. This APK uses a temporary key and will not install over an older one."
+            exit 0
+          fi
+          printf '%s' "$KEY_B64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/gymmy.keystore"
+          cat >> android/app/build.gradle <<GRADLE
+          android {
+              signingConfigs {
+                  debug {
+                      storeFile file("$RUNNER_TEMP/gymmy.keystore")
+                      storePassword "android"
+                      keyAlias "androiddebugkey"
+                      keyPassword "android"
+                  }
+              }
+          }
+          GRADLE
+
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
@@ -62,6 +84,10 @@ jobs:
           name: gymmy-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Show the signing fingerprint
+        run: |
+          "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep SHA-256
 
       - name: Publish as the latest release
         if: github.ref == 'refs/heads/main'
