@@ -141,7 +141,7 @@ function streakSheet(){
 function drawerView(){
   const pi=S.program&&PROGRAMS.find(p=>p.id===S.program.id);
   const R=(ic,t,s,a,v='')=>`<button class="tile" data-a="${a}" data-v="${v}"><span class="ic">${ico(ic,20,'#4E7A12')}</span><b>${t}</b><small>${s}</small></button>`;
-  return `<div class="drawerbg" data-a="drawerclose"></div><aside class="drawer" aria-label="Menu"><div class="row"><div class="sp1"><div style="font-family:'Barlow Condensed';font-weight:700;font-size:34px;line-height:1">Gymmy</div><div class="sub">Private, on your device</div></div><button class="ibtn" data-a="drawerclose" aria-label="Close menu">${ico('close')}</button></div>
+  return `<div class="drawerbg" data-a="drawerclose"></div><aside class="drawer" aria-label="Menu"><div class="row"><div class="sp1"><div style="font-family:'Barlow Condensed';font-weight:700;font-size:34px;line-height:1">Gymmy</div><div class="sub">Private, on your device</div></div>${window.claude?'':`<button class="ibtn ${OTA.st==='ready'?'updot':''}" data-a="otaopen" aria-label="Check for updates">${ico('sync')}</button>`}<button class="ibtn" data-a="drawerclose" aria-label="Close menu">${ico('close')}</button></div>
   <button class="lrow" data-a="sheet" data-v="users">${avatar(curUser(),userIdx(curUser()),34)}<div class="sp1"><b>${esc(curUser().name)}</b><small>Switch, edit or add profiles</small></div>${ico('chev',16,'#9AA9B4')}</button>
   <div class="sec">Goal</div><div class="seg">${[['bulk','Bulk'],['shred','Shred'],['maintain','Maintain']].map(([k,l])=>`<button class="${S.goal===k?'on':''}" data-a="goal" data-v="${k}">${l}</button>`).join('')}</div>
   <div class="sec">Where today</div><div class="seg">${[['gym','Gym'],['home','Home']].map(([k,l])=>`<button class="${effMode()===k?'on':''}" data-a="mode" data-v="${k}">${l}</button>`).join('')}</div>
@@ -155,7 +155,6 @@ function drawerView(){
   ${R('bolt','Band test','Find your band','sheet','band')}
   ${R('save','Backup','Copy or restore','sheet','backup')}
   ${R('trash','Reset','Clear data','sheet','reset')}
-  ${window.claude?'':R('up','Updates',OTA.st==='ready'?'Tap to restart':'Check now','sheet','update')}
   ${IS_NATIVE?'':`<a class="tile" href="${APK_URL}" target="_blank" rel="noopener"><span class="ic">${ico('save',20,'#4E7A12')}</span><b>Android APK</b><small>Android only</small></a>`}
   ${R('info','Tips','Show again','tipsreset')}
   </div>

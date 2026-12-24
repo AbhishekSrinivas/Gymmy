@@ -646,3 +646,5 @@ html[data-gm=dark] .tile .ic{background:rgba(200,241,105,.14)}
 .tabs button .dic,.seg button .dic,html[data-gm=dark] .tabs button .dic,html[data-gm=dark] .seg button .dic{background:none}
 html[data-gm=dark] .tabs button.on .dic,html[data-gm=dark] .seg button.on .dic{color:var(--tintink)}
 .tabs button.on .dic svg,.seg button.on .dic svg{stroke:currentColor}
+.ibtn.updot{position:relative}
+.ibtn.updot::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#A9DB43}
