@@ -29,6 +29,19 @@ final class Widgets {
     private static final int[] DAYS = {R.id.d0, R.id.d1, R.id.d2, R.id.d3, R.id.d4, R.id.d5, R.id.d6};
     private static final String[] LETTERS = {"M", "T", "W", "Th", "F", "S", "Su"};
 
+    /** Today's total, including taps the app has not read yet. */
+    static int waterNow(Context c) {
+        JSONObject data = WidgetStore.data(c);
+        String today = day(new Date());
+        int water = today.equals(data.optString("wdate")) ? data.optInt("water", 0) : 0;
+        JSONArray taps = WidgetStore.pending(c);
+        for (int i = 0; i < taps.length(); i++) {
+            JSONObject tap = taps.optJSONObject(i);
+            if (tap != null && today.equals(day(new Date(tap.optLong("t"))))) water += tap.optInt("ml");
+        }
+        return Math.max(0, water);
+    }
+
     static void refreshAll(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         for (Class<?> type : ALL) {
@@ -40,20 +53,17 @@ final class Widgets {
         JSONObject data = WidgetStore.data(c);
         String today = day(new Date());
         int goal = data.optInt("goal", 1000);
-        int water = today.equals(data.optString("wdate")) ? data.optInt("water", 0) : 0;
-        JSONArray taps = WidgetStore.pending(c);
-        for (int i = 0; i < taps.length(); i++) {
-            JSONObject tap = taps.optJSONObject(i);
-            if (tap != null && today.equals(day(new Date(tap.optLong("t"))))) water += tap.optInt("ml");
-        }
+        int water = waterNow(c);
         JSONObject days = data.optJSONObject("days");
         String plan = days != null && days.has(today) ? days.optString(today) : "Open Gymmy to sync";
 
         if (type == GlassWidget.class) {
             RemoteViews v = views(c, R.layout.gw_glass);
             v.setImageViewBitmap(R.id.glass, glass(water, goal));
-            v.setContentDescription(R.id.glass, water + " of " + goal + " ml. Tap to add 250 ml.");
-            water(c, v, type, R.id.root, 250);
+            v.setContentDescription(R.id.glass, water + " of " + goal + " ml");
+            water(c, v, type, R.id.minus, -250);
+            water(c, v, type, R.id.add250, 250);
+            open(c, v, R.id.glass, "home");
             return v;
         }
         if (type == WaterWidget.class) {

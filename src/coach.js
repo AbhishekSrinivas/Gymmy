@@ -112,6 +112,11 @@ function wgData(){
   if(w){mins=estMin(w);w.blocks.forEach(b=>b.ex.forEach(id=>{total++;if(ex.length<3)ex.push({n:exName(id),s:b.sets+' x '+b.reps})}))}
   return {days,week,next,done:week.filter(x=>x.st==='done').length,planned:basePlanCount(),xdate:dkey(now),ex,more:total-ex.length,mins,wdate:dkey(now),water:waterToday(),goal:S.waterGoal};
 }
+/* a minus tap takes water off that day's latest entries */
+function wgTap(x){
+  if(x.ml>0){S.water.push({t:x.t,ml:x.ml});return}
+  let cut=-x.ml;for(let i=S.water.length-1;i>=0&&cut>0;i--){const w=S.water[i];if(dkey(w.t)!==dkey(x.t))continue;const n=Math.min(w.ml,cut);w.ml-=n;cut-=n;if(!w.ml)S.water.splice(i,1)}
+}
 function wgAct(a){
   if(a==='skip'){notiAction({actionId:'skip',notification:{extra:{}}});return}
   if(UI.play){UI.screen='player';render();return}
@@ -126,7 +131,7 @@ async function wgSync(){
   try{
     const r=await C.nativePromise('GymmyWidget','drain',{})||{};
     const taps=JSON.parse(r.pending||'[]');
-    if(taps.length){taps.forEach(x=>S.water.push({t:x.t,ml:x.ml}));S.water.sort((a,b)=>a.t-b.t);save();WG_SIG='';render()}
+    if(taps.length){taps.forEach(wgTap);S.water.sort((a,b)=>a.t-b.t);save();WG_SIG='';render()}
     if(r.action)wgAct(r.action);
     const d=wgData(),sig=JSON.stringify(d);
     if(sig!==WG_SIG){await C.nativePromise('GymmyWidget','update',{data:sig});WG_SIG=sig}

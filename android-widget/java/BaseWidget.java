@@ -14,7 +14,9 @@ public abstract class BaseWidget extends AppWidgetProvider {
     @Override
     public void onReceive(Context context, Intent intent) {
         if (Widgets.WATER.equals(intent.getAction())) {
-            WidgetStore.addWater(context, intent.getIntExtra("ml", 250));
+            int ml = intent.getIntExtra("ml", 250);
+            if (ml < 0) ml = -Math.min(-ml, Widgets.waterNow(context));
+            if (ml != 0) WidgetStore.addWater(context, ml);
             Widgets.refreshAll(context);
             return;
         }
