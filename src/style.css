@@ -667,3 +667,16 @@ html .sheet.water .chip.wchip:not(.on){background:rgba(120,180,240,.16)!importan
 .wcard.slim .d b{font-size:11px}
 .wcard.slim .sp1{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
 .wcard.slim .sp1 .sub{margin-top:0!important}
+/* home: water row plus one stats card */
+.g2.hx{display:flex;flex-direction:column;gap:10px}
+.hwater,.hstats{background:var(--card);border-radius:10px;box-shadow:var(--sh1);border:1px solid rgba(228,234,238,.7);min-width:0}
+.hwater{display:flex;align-items:center;gap:10px;padding:12px}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+html .g2.hx .mini{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;min-height:0;height:auto;padding:12px;border-radius:0;gap:4px;min-width:0}
+html .g2.hx .hwater .mini{flex:1;padding:0}
+html .g2.hx .mini .v{font-size:18px}
+.hwater .bar{width:100%;margin-top:4px}
+.hadd{flex:none;height:48px;padding:0 16px;border-radius:8px;border:0;background:#2F6690;color:#fff;font:700 15px var(--font,inherit);white-space:nowrap}
+.hstats>.mini+.mini:not(.hprog){border-left:1px solid var(--line)!important}
+html .g2.hx .mini.hprog{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:10px;text-align:left;border-top:1px solid var(--line)!important}
+html[data-gm=dark] .hwater,html[data-gm=dark] .hstats{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}

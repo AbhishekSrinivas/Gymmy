@@ -120,12 +120,14 @@ function homeView(){
   const full=`${header(greeting(),S.logs.length?`${sw} week streak`:'Let us get started',`<div style="display:flex;align-items:center;gap:6px"><span class="pill">${S.goal==='bulk'?'Bulk':S.goal==='shred'?'Shred':'Maintain'}</span><button class="mswitch ${effMode()==='home'?'home':''}" data-a="mflip" role="switch" aria-checked="${effMode()==='home'}" aria-label="Gym or home mode"><i></i><span>Gym</span><span>Home</span></button></div>`,`<button data-a="sheet" data-v="users" aria-label="Profile: ${esc(curUser().name)}" style="border-radius:50%;box-shadow:0 0 0 2px #fff">${avatar(curUser(),userIdx(curUser()),38)}</button>`)}
   <div class="stack hm">${weekStrip()}${mornCard()}${dlCard()}${heroCard()}
   ${n?`<div class="tl ${n.k==='roast'?'roast':n.k==='away'?'away':''}">${esc(n.t)}</div>`:''}
-  <div class="g2">
-   <button class="mini" data-a="screen" data-v="summary"><div class="t"><span class="ic" style="background:var(--ink)">${ico('chart',18,'#C8F169')}</span><b>Summary</b>${ico('chev',16,'#9AA9B4')}</div><div class="v">${wLogs} of ${planned}</div><div class="s">sessions, ${(wc.quads||0)+(wc.hams||0)+(wc.glutes||0)>0?'legs trained':'legs 0x so far'}</div></button>
-   <button class="mini" data-a="sheet" data-v="recovery"><div class="t"><span class="ic" style="background:#EEF3E1">${ico('shield',18,'#4E7A12')}</span><b>Recovery</b></div><div class="v">${resting.length?restNames.length+' resting':'All ready'}</div><div class="s">${restNames.slice(0,3).join(', ')||'Every muscle is ready'}</div></button>
-   <button class="mini" data-a="sheet" data-v="streak"><div class="t"><span class="ic" style="background:#FFF1D6">${ico('flame',18,'#C77700')}</span><b>Streak</b></div><div class="v">${sw} week${sw===1?'':'s'}</div><div class="s">${S.badges.length} badge${S.badges.length===1?'':'s'} earned</div></button>
-   <button class="mini" data-a="sheet" data-v="water"><div class="t"><span class="ic" style="background:#E6EEF6">${ico('glass',18,'#3D6FA0')}</span><b>Water</b>${ico('chev',16,'#9AA9B4')}</div><div class="v">${wt} ml</div><div class="s">of ${S.waterGoal.toLocaleString()} ml, ${Math.round(wt/29.5735)} of ${Math.round(S.waterGoal/29.5735)} oz</div><div class="bar b" style="margin-top:4px"><i style="width:${pct}%"></i></div></button>
-   <button class="mini" style="grid-column:span 2;min-height:0" data-a="screen" data-v="progress"><div class="t"><span class="ic" style="background:#EEF3E1">${ico('chart',18,'#4E7A12')}</span><b>Progress</b>${ico('chev',16,'#9AA9B4')}</div><div class="row" style="gap:10px"><div class="sp1"><div class="v">${progHomeLine()}</div><div class="s">Strength, consistency, history</div></div>${progHomeSpark()}</div></button>
+  <div class="g2 hx">
+   <div class="hwater"><button class="mini" data-a="sheet" data-v="water"><div class="s">Water</div><div class="v">${wt} of ${S.waterGoal} ml</div><div class="bar b"><i style="width:${pct}%"></i></div></button><button class="hadd" data-a="water+" data-v="250" aria-label="Add 250 ml of water">+250 ml</button></div>
+   <div class="hstats">
+    <button class="mini" data-a="screen" data-v="summary"><div class="s">This week</div><div class="v">${wLogs} of ${planned}</div></button>
+    <button class="mini" data-a="sheet" data-v="streak"><div class="s">Streak</div><div class="v">${sw} week${sw===1?'':'s'}</div></button>
+    <button class="mini" data-a="sheet" data-v="recovery"><div class="s">Recovery</div><div class="v">${resting.length?restNames.length+' resting':'All ready'}</div></button>
+    <button class="mini hprog" data-a="screen" data-v="progress"><div class="sp1"><div class="s">Progress</div><div class="v">${progHomeLine()}</div></div>${progHomeSpark()}${ico('chev',16,'#9AA9B4')}</button>
+   </div>
   </div></div>`;
   return LSC.matches?homeLand(full,n):full;
 }

@@ -5,7 +5,7 @@ const TOURS={
   {sel:'[data-a=drawer]',t:'Menu',x:'Your goal (Bulk or Shred), program, equipment, away modes, reminders and backups live here.'},
   {sel:'.morn',t:'Stretch',x:'A short guided stretch and mobility routine. It is picked for you each day and adds moves for muscles you trained recently. Tap Start, or Change to pick another.'},
   {sel:'.hero',t:'Today\'s workout',x:'This follows your goal and your equipment, and adjusts for recovery. Tap Start workout and the app guides you one move at a time.'},
-  {sel:'.g2',t:'Quick cards',x:'Summary shows muscles trained this week. Recovery shows what is resting. Streak counts your weeks. Water logs what you drink.'},
+  {sel:'.g2',t:'Quick cards',x:'Add water with one tap, or open it to change your goal. Below are this week, your streak, recovery and progress.'},
   {sel:'.nav',t:'Moving around',x:'Home, Workouts (exercises, specialty workouts and programs) and Week (your plan). The back button always goes back one step.'}
  ],
  'lib:ex':[
