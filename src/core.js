@@ -179,9 +179,10 @@ function adaptW(w){
   if(!w.base)w.base=JSON.parse(JSON.stringify(w.blocks));
   w.blocks=JSON.parse(JSON.stringify(w.base));w.notes=(w.notes||[]).filter(n=>!/^\[mode\]/.test(n));
   const set=items();const used=w.blocks.flatMap(b=>b.ex);let n=0,miss=0;
-  w.blocks.forEach(b=>{b.ex=b.ex.map(id=>{const ex=EXB[id];if(!ex||canDo(ex,set))return id;const a=swapFor(ex,[],set,used);if(a){used.push(a.id);n++;return a.id}miss++;return id})});
+  w.blocks.forEach(b=>{b.ex=b.ex.map(id=>{const ex=EXB[id];if(!ex||canDo(ex,set))return id;const a=swapFor(ex,[],set,used)||EX.find(e=>!used.includes(e.id)&&MUSCLE_PART[e.p[0]]===MUSCLE_PART[ex.p[0]]&&canDo(e,set));if(a){used.push(a.id);n++;return a.id}miss++;return null}).filter(Boolean)});
+  const kept=w.blocks.filter(b=>b.ex.length);if(kept.length)w.blocks=kept;else{w.blocks=JSON.parse(JSON.stringify(w.base));miss=0}
   if(n)w.notes.unshift(`[mode]${n} exercise${n>1?'s':''} swapped for ${effMode()==='home'?'home':'gym'} equipment.`);
-  if(miss)w.notes.unshift(`[mode]${miss} exercise${miss>1?'s have':' has'} no ${effMode()==='home'?'home':'gym'} alternative, skip or swap by hand.`);
+  if(miss)w.notes.unshift(`[mode]${miss} exercise${miss>1?'s':''} left out: no ${effMode()==='home'?'home':'gym'} equipment for ${miss>1?'them':'it'}.`);
   w.notes=w.notes.map(x=>x.replace(/^\[mode\]/,'[mode]'));
 }
 function setCustom(w){S.custom={date:dkey(NOW()),w};save()}

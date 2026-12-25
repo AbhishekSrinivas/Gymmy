@@ -701,3 +701,20 @@ html[data-gm=dark] .hwater,html[data-gm=dark] .hstats{background:rgba(255,255,25
 html .wr.today .st{background:#15202B!important;color:#fff!important}
 html[data-gm=dark] .wlist{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
 @media (min-width:760px) and (orientation:landscape),(min-width:1000px){.wkv>.wlist{grid-column:1/-1}.wkv{grid-template-rows:none;min-height:0}}
+/* dark mode: switches show their state, icons lose stray boxes */
+html[data-gm=dark] .tg.on{background:#9ACB3A}
+html[data-gm=dark] .dic:not(.sq){background:none;color:inherit}
+html[data-gm=dark] .swarn{background:rgba(255,190,80,.14);color:#F3C97A}
+/* hero text stays clear of the body figure */
+.hero.hasfig .m{padding-right:92px}
+/* schedule: day and choice stay on one line on narrow phones */
+.srow>.row{flex-wrap:nowrap;gap:6px}
+.srow .seg.sm{width:auto;flex:none}
+.srow .seg.sm button{padding:0 8px}
+.srow>.row>b{min-width:0;font-size:14px}
+/* exercise drawings follow dark mode */
+html[data-gm=dark] .exrow .thumb,html[data-gm=dark] .visual,html[data-gm=dark] .animbox{background:#1C2126}
+html[data-gm=dark] svg.anim{filter:invert(.9) hue-rotate(180deg)}
+html[data-gm=dark] .th{background:#1C2126!important}
+.hero.hasfig .m.tg1{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+@media (max-width:380px){.top .h1{font-size:17px}}

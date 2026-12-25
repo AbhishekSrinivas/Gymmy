@@ -247,8 +247,7 @@ function usersSheet(){
   return SH('Profiles',`<div class="sub" style="margin-top:-8px">Each profile keeps its own plan, history and settings.</div>
    <div class="stack" style="gap:8px">${rows}</div>
    ${U.list.length<MAXU?`<button class="btn out" data-a="uadd">${ico('plus',16)} Add profile</button>`:`<div class="sub" style="text-align:center">Profile limit reached. Delete one to add another.</div>`}
-   ${curUser().pin?`<button class="btn out" data-a="lockcur">Lock this profile now</button>`:''}
-   <div class="sub" id="syncst" style="text-align:center">${esc(syncLabel())}</div>`);
+   ${curUser().pin?`<button class="btn out" data-a="lockcur">Lock this profile now</button>`:''}`);
 }
 function backupSheet(){
   const data=JSON.stringify(S);

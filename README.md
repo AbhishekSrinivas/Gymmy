@@ -102,6 +102,6 @@ The app keeps workouts, profiles, settings and PIN hashes in local storage. The 
 
 ## Credits
 
-The app credits the program ideas to Jim Stoppani, Abel Albonetti, Arnold Schwarzenegger, Jeff Nippard, Mike Israetel, Robyn Machado, Chad Hollmer and ATHLEAN-X. I wrote the text and drew the figures myself.
+I wrote the text and drew the figures myself.
 
 No license yet. Open an issue if you want to use it.

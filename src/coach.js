@@ -17,7 +17,7 @@ function ctCard(P,st,b,ex,lp,wv,lbm,timed){
   const c=ctState(),started=c.on||c.used>0,sg=sugFor(st.id);
   const step=(label,a,id,val,k,sub)=>`<div><div class="sub">${label}</div><div class="stepper"><button data-a="${a}" data-v="-1" aria-label="Less">-</button><input id="${id}" inputmode="decimal" value="${val}" data-in="${k}"><button data-a="${a}" data-v="1" aria-label="More">+</button></div><div class="sub" ${id==='winp'?'id="wsub"':''}>${sub}</div></div>`;
   return `<div class="card stack">
-   <div class="row" style="flex-wrap:wrap"><b class="sp1">Set ${st.s+1} of ${b.sets}</b><span class="sub">${lp?'Last time: '+fmtW(lp.w,true)+' x '+lp.r:'First time, set your starting weight'}</span></div>
+   <div class="row" style="flex-wrap:wrap"><b class="sp1">Set ${st.s+1} of ${b.sets}</b><span class="sub">${lp?'Last time: '+fmtW(lp.w,true)+' x '+lp.r:(EXB[b.ex[0]]&&!EXB[b.ex[0]].r.some(x=>/barbell|dumbbell|cable|machine|smith|kettlebell|legpress|pulldown/.test(x))?'First time, go for the reps':'First time, set your starting weight')}</span></div>
    ${sg?`<div class="note g">${esc(sg.text)}</div>`:''}
    <div class="seg sm">${[['rep','Count reps'],['sec','Count seconds']].map(([k,l])=>`<button class="${c.mode===k?'on':''}" data-a="ctmode" data-v="${k}">${l}</button>`).join('')}</div>
    <div class="ctbox ${c.on?'run':''}"><div id="ctn">${ctFace()}</div><div id="cts">${ctSub()}</div></div>

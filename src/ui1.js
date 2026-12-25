@@ -103,7 +103,9 @@ const favBtn=(k)=>`<span role="button" tabindex="0" class="fav ${isFav(k)?'on':'
 const chip=(label,on,act,val,cls='')=>`<button class="chip ${cls} ${on?'on':''}" data-a="${act}" data-v="${esc(val)}">${label}</button>`;
 const toggle=(on,act,val='')=>`<button class="tg ${on?'on':''}" role="switch" aria-checked="${!!on}" data-a="${act}" data-v="${esc(val)}"></button>`;
 function partChips(parts){return parts.map(p=>`<span class="chip sm l">${PART_LABEL[p]||p}</span>`).join('')}
-function estMin(w){if(!w)return 0;let s=0;w.blocks.forEach(b=>{const ne=b.ex.length;s+=b.sets*ne*(45+(b.rest||60)/ne)});return Math.round(s/60+4)}
+const nMoves=w=>w.blocks.reduce((a,b)=>a+b.ex.length,0);
+const plur=(n,w)=>n+' '+w+(n===1?'':'s');
+function estMin(w){if(!w)return 0;let s=0;w.blocks.forEach(b=>{const ne=b.ex.length;s+=b.sets*ne*((b.work||45)+(b.rest||60)/ne)});return Math.round(s/60+(w.blocks.some(b=>b.work)?0:4))}
 /* ===== Home ===== */
 function header(title,subt,right,left){return `<div class="top">${left||''}<div class="sp1"><div class="h1">${title}</div>${subt?`<div class="sub">${subt}</div>`:''}</div>${right||''}<button class="ibtn" data-a="drawer" aria-label="Menu and settings">${ico('gear')}</button></div>`}
 function weekStrip(){
@@ -113,6 +115,7 @@ function weekStrip(){
     if(logs)dot=`<span class="wm ok">${ico('check',13,'#2F7D12',3)}</span>`;
     else if(away)dot=`<span class="wm tx">away</span>`;
     else if(!pl.length)dot=`<span class="wm tx">rest</span>`;
+    else if(past&&!S.logs.some(l=>l.t<t))dot=`<span class="wm tx">-</span>`;
     else if(past)dot=`<span class="wm bad">${ico('close',11,'#C0392B',3)}</span>`;
     else dot=`<span class="wm fut"></span>`;
     return `<div class="${isT?'tod':''}"><span>${['M','T','W','Th','F','S','Su'][i]}</span>${dot}</div>`}).join('')}</div>`}
@@ -125,7 +128,7 @@ function heroCard(){
   const t=w.title.toUpperCase();
   const lines=w.parts.length>1&&w.kind!=='session'&&w.kind!=='program'?w.parts.map(p=>PART_LABEL[p]).join('<br>+ '):esc(w.title);
   const big=(w.title.length>22)?'big sm':'big';
-  const sp=mornPill();return `<div class="hero hasfig${sp?' hasstr':''}"><div class="hfig" aria-hidden="true">${wFig(w,100,'#15191D','rgba(255,255,255,.55)')}</div><div class="htop"><div class="k">TODAY${w.label?', '+esc(w.label.toUpperCase()):''}</div>${sp}</div><div class="${big}">${lines}</div><div class="m">${w.blocks.length} exercises, about ${estMin(w)} min. ${effMode()==='home'?'Home':'Gym'} profile.</div><div class="m tg1">Targets: ${esc([...new Set(wTargets(w).flatMap(x=>x[1]))].slice(0,3).join(', '))}</div>${w.notes&&w.notes.length?`<div class="m" style="font-size:12px">${esc(w.notes[0])}</div>`:''}<button class="btn" data-a="preview-today">Start workout</button><button class="btn ghost" style="color:var(--limed);height:34px" data-a="swap-today">Swap or build my own</button></div>`;
+  const sp=mornPill();return `<div class="hero hasfig${sp?' hasstr':''}"><div class="hfig" aria-hidden="true">${wFig(w,100,'#15191D','rgba(255,255,255,.55)')}</div><div class="htop"><div class="k">TODAY${w.label?', '+esc(w.label.toUpperCase()):''}</div>${sp}</div><div class="${big}">${lines}</div><div class="m">${plur(nMoves(w),'exercise')}, about ${estMin(w)} min. ${effMode()==='home'?'Home':'Gym'} profile.</div><div class="m tg1">Targets: ${esc([...new Set(wTargets(w).flatMap(x=>x[1]))].slice(0,3).join(', '))}</div>${w.notes&&w.notes.length?`<div class="m" style="font-size:12px">${esc(w.notes[0])}</div>`:''}<button class="btn" data-a="preview-today">Start workout</button><button class="btn ghost" style="color:#1F3305;height:34px;font-weight:700" data-a="swap-today">Swap or build my own</button></div>`;
 }
 function homeView(){
   const n=currentNudge();const ms=muscleState();const resting=Object.keys(ms).filter(m=>ms[m].st==='rec');

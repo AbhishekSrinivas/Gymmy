@@ -319,7 +319,7 @@ setInterval(checkReminders,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(UI.play)wakeLock();checkReminders()}});
 Object.assign(ACT,MACT,TACT,SCHEDACT,PLANACT,PRGACT);
 /* init */
-loadUsers();load();UI.unl={};if(curUser().pin)UI.pad={id:U.cur,mode:'enter',then:'boot',buf:'',err:''};syncInit();
+loadUsers();load();UI.unl={};if(curUser().pin)UI.pad={id:U.cur,mode:'enter',then:'boot',buf:'',err:''};
 if(!S.onboarded&&S.logs.length)S.onboarded=true;
 render();
 setTimeout(schedAsk,1200);
