@@ -661,12 +661,7 @@ html[data-gm=dark] .tabs button.on .dic,html[data-gm=dark] .seg button.on .dic{c
 /* water sheet is always dark blue, so its chips stay dark in every theme */
 html .sheet.water .chip.wchip:not(.on){background:rgba(120,180,240,.16)!important;color:#DCEBFA!important;border:1px solid rgba(160,210,255,.35)!important}
 .tg1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%;font-size:13px}
-.wcard.slim{padding:5px 14px}
-.wcard.slim .d{display:flex;align-items:baseline;justify-content:center;gap:5px}
-.wcard.slim .d span{font-size:15px}
-.wcard.slim .d b{font-size:11px}
-.wcard.slim .sp1{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
-.wcard.slim .sp1 .sub{margin-top:0!important}
+
 /* home: water row plus one stats card */
 .g2.hx{display:flex;flex-direction:column;gap:10px}
 .hwater,.hstats{background:var(--card);border-radius:10px;box-shadow:var(--sh1);border:1px solid rgba(228,234,238,.7);min-width:0}
@@ -687,3 +682,22 @@ html[data-gm=dark] .hwater,html[data-gm=dark] .hstats{background:rgba(255,255,25
 .pfig>div{display:flex;gap:2px}
 .pfig figcaption{font-size:11px;font-weight:700;color:var(--mut)}
 .tg3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+/* week: one list, every day the same height */
+.wlist{background:var(--card);border-radius:12px;box-shadow:var(--sh1);border:1px solid rgba(228,234,238,.7);padding:6px;min-width:0}
+.wr{display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 10px;border-radius:8px}
+.wr+.wr{border-top:1px solid var(--line)}
+.wr .d{width:40px;flex:none;text-align:center;line-height:1.15}
+.wr .d span{display:block;font-size:11px;font-weight:700;color:var(--mut)}
+.wr .d b{font-size:20px;font-weight:700}
+.wr .sp1{min-width:0}
+.wr .n{font-size:16px;font-weight:700}
+.wr .s{font-size:12px;color:var(--mut);margin-top:2px}
+.wr.rest .n{font-weight:500;color:var(--mut)}
+.wr.past{opacity:.6}
+.wr.today{background:#C8F169;border-color:transparent}
+.wr.today+.wr{border-top-color:transparent}
+.wr.today .d span,.wr.today .d b,.wr.today .n,.wr.today .s{color:#15202B}
+.wr .st{flex:none}
+html .wr.today .st{background:#15202B!important;color:#fff!important}
+html[data-gm=dark] .wlist{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+@media (min-width:760px) and (orientation:landscape),(min-width:1000px){.wkv>.wlist{grid-column:1/-1}.wkv{grid-template-rows:none;min-height:0}}

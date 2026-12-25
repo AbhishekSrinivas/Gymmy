@@ -18,7 +18,7 @@ const TOURS={
  'lib:prog':[{t:'Programs',x:'A program plans every workout for weeks, like the 12-week size program or the 6-day shred week. Start one and Home follows it. Detach it any time from the menu.'}],
  'lib:foc':[{t:'Focus mode',x:'Pick one or more muscles and the app lists the best moves for them. Turn on Strict to hide moves that also hit other main muscles.'}],
  week:[
-  {sel:'.wcard',t:'Your week',x:'Each day shows the body parts planned. Rest days are part of the plan, because muscles grow while they recover.'},
+  {sel:'.wlist',t:'Your week',x:'Each day shows the body parts planned. Rest days are part of the plan, because muscles grow while they recover.'},
   {sel:'.wkv .row',t:'Look ahead or back',x:'Use Prev and Next to see other weeks. Done days turn green.'}
  ],
  summary:[

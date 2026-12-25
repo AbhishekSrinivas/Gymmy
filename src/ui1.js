@@ -160,15 +160,17 @@ function weekView(){
     else if(!pl.length){cls='rest';st='<span class="st">Rest</span>'}
     else if(t<today){const ref=Math.min(S.program&&S.program.started?startOfDay(S.program.started):1e15,S.logs.length?startOfDay(S.logs[0].t):1e15);st=t>=ref?'<span class="st">Missed</span>':'';if(t<ref)parts=[]}
     else st='<span class="st">Up next</span>';
-    {const sk=schedKind(t);if(sk==='gym'||sk==='home')st+=` <span class="st">${sk==='gym'?'Gym':'Home'}</span>`}
-    let note='';
-    if(!logs.length&&t>=today&&S.set.guard&&pl.length){const rs=pl.filter(p=>partState(ms,p)>0&&t-NOW()<2*DAY).map(p=>PART_LABEL[p]);if(rs.length)note=`<div class="note" style="margin-top:6px">${rs.join(', ')} still resting. The guard will swap moves if needed.</div>`}
     const mins=parts.length&&!logs.length?estMin(genGuide(parts,S.goal,{noGuard:true})):(logs.length?logs.reduce((a,l)=>a+(l.dur||0),0):0);
-    if(!isT&&!note&&(t<today||!parts.length))cls+=' slim';
-    return `<div class="wcard ${cls} ${isT?'today':''}"><div class="d"><b>${d}</b><span>${new Date(t).getDate()}</span></div><div class="sp1">${parts.length?`<div class="chips">${partChips(parts)}</div>`:`<div class="sub">${away?esc(AWAY_LABEL[away.type]):(t<today&&!st?'Before you started':'Rest and recover')}</div>`}${mins?`<div class="sub" style="margin-top:4px">${logs.length?'':'about '}${mins} min</div>`:''}${note}</div>${st}</div>`}).join('');
+    const past=t<today,sk=schedKind(t),names=parts.map(p=>PART_LABEL[p]||p).join(' + ');
+    const title=names||(away?AWAY_LABEL[away.type]:past?(pl.length&&!logs.length?'No workout':'Rest'):'Rest');
+    /* gym or home only matters for a day you still have to train */
+    const sub=[mins?(logs.length?'':'about ')+mins+' min':'',names&&!past&&(sk==='gym'||sk==='home')?(sk==='gym'?'Gym':'Home'):''].filter(Boolean).join(' · ');
+    const rest=!names&&!away;const badge=rest?'':st;
+    const rs=!logs.length&&t>=today&&S.set.guard?pl.filter(p=>partState(ms,p)>0&&t-NOW()<2*DAY).map(p=>PART_LABEL[p]):[];
+    return `<div class="wr${isT?' today':''}${past?' past':''}${rest?' rest':''}"><div class="d"><span>${d}</span><b>${new Date(t).getDate()}</b></div><div class="sp1"><div class="n">${esc(title)}</div>${sub?`<div class="s">${esc(sub)}</div>`:''}${rs.length?`<div class="s">${esc(rs.join(', '))} still resting. The guard will swap moves if needed.</div>`:''}</div>${badge}</div>`}).join('');
   return `${header('Week',`${fmtDate(m)} to ${fmtDate(m+6*DAY)}`,'')}
   <div class="stack wkv"><div class="row"><button class="chip" data-a="wkoff" data-v="-1">${ico('back',14)} Prev</button><div class="sp1"></div>${UI.wkoff?`<button class="chip" data-a="wkoff" data-v="0">This week</button>`:''}<button class="chip" data-a="wkoff" data-v="1">Next ${ico('chev',14)}</button></div>
-  ${cards}
+  <div class="wlist">${cards}</div>
   ${S.program&&PROGRAMS.find(p=>p.id===S.program.id)?`<div class="note g">Your program sets the days. Detach it from the menu to edit the week by hand.</div>`:`<button class="btn" data-a="sheet" data-v="editweek">Edit week</button>`}
   </div>`;
 }
