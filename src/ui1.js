@@ -63,6 +63,21 @@ function wFig(w,ph,hi,ne){
   const c=colorsBy(ms=>ms.some(m=>set.has(m))?hi:ne);c.n=ne;
   return figSvg(c,false,'wf',ph)+figSvg(c,true,'wf',ph);
 }
+/* half-body figure for a workout card: upper or lower half, only the views that have something lit */
+function partFig(w,ph=96){
+  let ms=new Set((w.blocks||[]).flatMap(b=>b.ex).flatMap(id=>EXB[id]?EXB[id].p:[]));
+  const want=new Set((w.parts||[]).flatMap(p=>PART_MUSCLES[p]||[]));
+  if(want.size){const both=[...ms].filter(m=>want.has(m));ms=both.length?new Set(both):want}
+  if(!ms.size)return '';
+  const LOW=['quads','hams','glutes','calves'],lit=[...ms];
+  const low=lit.some(m=>LOW.includes(m)),up=lit.some(m=>!LOW.includes(m));
+  const box=up&&low?[30,0,140,412]:low?[61,188,78,224]:[30,0,140,232];
+  const c=colorsBy(k=>k.some(m=>ms.has(m))?'#6F9A1E':'#CBD5DD');c.n='#CBD5DD';
+  const views=[false,true].filter(back=>lit.some(m=>m==='sidedelt'?!back:BACKM.has(m)===back));
+  const name=up&&low?'Full body':low?'Lower body':'Upper body';
+  const svgs=(views.length?views:[false]).map(back=>figSvg(c,back,'pf').replace('viewBox="0 0 200 412"',`width="${Math.round(ph*box[2]/box[3])}" height="${ph}" viewBox="${box.join(' ')}"`)).join('');
+  return `<figure class="pfig"><div>${svgs}</div><figcaption>${name}</figcaption></figure>`;
+}
 function exFig(ex,ph){
   const pri=new Set(ex.p),sec=new Set(ex.s);
   const c=colorsBy(ms=>ms.some(m=>pri.has(m))?'#C2DF7A':ms.some(m=>sec.has(m))?'#E9F3CB':NEUT);
