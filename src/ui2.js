@@ -52,7 +52,7 @@ function libFav(){
 function sessionCard(s,i){
   const w=sessionToWorkout(s);
   return `<div class="card stack" style="gap:8px"><div class="row"><div class="sp1"><div class="ctitle">${esc(s.t)}</div><div class="sub">${s.by&&s.by!=='Home'&&s.by!=='Gymmy'?'From '+esc(s.by)+'. ':''}${esc(s.freq||'')}</div>${(()=>{const a=aliasOf(s).filter(x=>x.toLowerCase()!==s.t.toLowerCase()&&/[A-Z0-9]/.test(x[0])).slice(0,1);return a.length?`<div class="sub">Also called: ${esc(a[0])}</div>`:''})()}</div>${favBtn('ses:'+s.id)}</div>
-  <div class="cbody">${partFig(Object.assign({},w,{parts:s.parts}))}<div class="sp1 stack" style="gap:8px"><div class="chips">${partChips(s.parts)}</div><div class="sub tg3" style="color:var(--tx)"><b>Targets:</b> ${esc([...new Set(wTargets(w).flatMap(x=>x[1]))].slice(0,6).join(', '))}</div></div></div><div class="chips"><span class="chip sm">${w.blocks.length} blocks</span><span class="chip sm">about ${estMin(w)} min</span>${s.home?'<span class="chip sm">Home friendly</span>':''}</div>
+  <div class="cbody"><div class="sp1 stack" style="gap:8px"><div class="chips">${partChips(s.parts)}</div><div class="sub tg3" style="color:var(--tx)"><b>Targets:</b> ${esc([...new Set(wTargets(w).flatMap(x=>x[1]))].slice(0,6).join(', '))}</div></div>${partFig(Object.assign({},w,{parts:s.parts}))}</div><div class="chips"><span class="chip sm">${w.blocks.length} blocks</span><span class="chip sm">about ${estMin(w)} min</span>${s.home?'<span class="chip sm">Home friendly</span>':''}</div>
   <div class="row"><button class="btn out sm" style="flex:1" data-a="ses-prev" data-v="${s.id}">Preview</button><button class="btn sm" style="flex:1" data-a="ses-use" data-v="${s.id}">Use today</button></div></div>`}
 function libSes(){
   const all=[...S.customSessions.map(c=>Object.assign({},c,{by:'You'})),...SESSIONS];
@@ -69,7 +69,7 @@ function progCards(list){
   return list.map(P=>{
     const on=cur&&cur.id===P.id;const pos=on?cur.pos%P.total:0;const d=P.get(pos);
     return `<div class="card stack" style="gap:8px"><div class="row"><div class="sp1"><div class="ctitle">${esc(P.t)}</div><div class="sub">${esc(P.sub)}</div></div>${on?'<span class="st now">Active</span>':''}${favBtn('prog:'+P.id)}</div>
-    <div class="cbody">${partFig(d)}<div class="sp1 stack" style="gap:6px"><div class="sub">${on?'Next workout':'First workout'}</div><div style="font-weight:700">${esc(d.title||'')}</div></div></div>
+    <div class="cbody"><div class="sp1 stack" style="gap:6px"><div class="sub">${on?'Next workout':'First workout'}</div><div style="font-weight:700">${esc(d.title||'')}</div></div>${partFig(d)}</div>
     <div class="chips"><span class="chip sm">${P.days} workouts a week</span><span class="chip sm">${P.total} workouts</span><span class="chip sm">${P.goal==='bulk'?'Size up':'Shred'}</span></div>
     ${on?`<div class="note g">Up next: ${esc(d.label||'')}. ${esc(d.title)}</div><div class="bar"><i style="width:${Math.round(pos/P.total*100)}%"></i></div>`:''}
     <div class="row">${on?`<button class="btn out sm" style="flex:1" data-a="prog-prev" data-v="${P.id}">Preview next</button><button class="btn out sm" style="flex:1" data-a="prog-jump" data-v="${P.id}">Jump to</button><button class="btn out sm" style="flex:1" data-a="prog-off">Detach</button>`:`<button class="btn sm" style="flex:1" data-a="prog-start" data-v="${P.id}">Start this program</button>`}</div></div>`}).join('');
