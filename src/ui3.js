@@ -151,7 +151,7 @@ function drawerView(){
   ${R('user','Preferences','Units, tone, water','sheet','prefs')}
   ${R('save','Backup','Copy or restore','sheet','backup')}
   ${R('trash','Reset','Clear data','sheet','reset')}
-  ${IS_NATIVE?'':`<a class="tile" href="${APK_URL}" target="_blank" rel="noopener"><span class="ic">${ico('save',20,'#4E7A12')}</span><b>Android APK</b><small>Android only</small></a>`}
+  ${IS_NATIVE?'':`<a class="tile" href="${APK_URL}" target="_blank" rel="noopener"><span class="ic">${ico('phone',20,'#4E7A12')}</span><b>Android APK</b><small>Android only</small></a>`}
   ${R('info','Tips','Show again','tipsreset')}
   </div>
   <div class="sub" style="text-align:center;padding:8px">Everything stays on this device. No accounts, no tracking.</div><div class="sub" style="text-align:center;opacity:.7">Gymmy build ${BUILD}</div></aside>`;

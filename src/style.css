@@ -660,3 +660,10 @@ html[data-gm=dark] .tabs button.on .dic,html[data-gm=dark] .seg button.on .dic{c
 @media (max-width:600px){.hm>.hero.hasfig .big{font-size:clamp(30px,11vw,48px)}}
 /* water sheet is always dark blue, so its chips stay dark in every theme */
 html .sheet.water .chip.wchip:not(.on){background:rgba(120,180,240,.16)!important;color:#DCEBFA!important;border:1px solid rgba(160,210,255,.35)!important}
+.tg1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%;font-size:13px}
+.wcard.slim{padding:5px 14px}
+.wcard.slim .d{display:flex;align-items:baseline;justify-content:center;gap:5px}
+.wcard.slim .d span{font-size:15px}
+.wcard.slim .d b{font-size:11px}
+.wcard.slim .sp1{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.wcard.slim .sp1 .sub{margin-top:0!important}

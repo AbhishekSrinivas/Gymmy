@@ -52,7 +52,7 @@ function libFav(){
 function sessionCard(s,i){
   const w=sessionToWorkout(s);
   return `<div class="card stack" style="gap:8px"><div class="row"><div class="sp1"><div style="font-weight:700;font-size:16px">${esc(s.t)}</div><div class="sub">${s.by&&s.by!=='Home'&&s.by!=='Gymmy'?'From '+esc(s.by)+'. ':''}${esc(s.freq||'')}</div>${(()=>{const a=aliasOf(s).filter(x=>x.toLowerCase()!==s.t.toLowerCase()&&/[A-Z0-9]/.test(x[0])).slice(0,1);return a.length?`<div class="sub">Also called: ${esc(a[0])}</div>`:''})()}</div>${favBtn('ses:'+s.id)}</div>
-  <div class="chips">${partChips(s.parts)}</div><div class="sub" style="color:var(--tx)"><b>Targets:</b> ${esc([...new Set(wTargets(w).flatMap(x=>x[1]))].slice(0,6).join(', '))}</div><div class="chips"><span class="chip sm">${w.blocks.length} blocks</span><span class="chip sm">about ${estMin(w)} min</span>${s.home?'<span class="chip sm">Home friendly</span>':''}</div>
+  <div class="chips">${partChips(s.parts)}</div><div class="sub tg1" style="color:var(--tx)"><b>Targets:</b> ${esc([...new Set(wTargets(w).flatMap(x=>x[1]))].slice(0,6).join(', '))}</div><div class="chips"><span class="chip sm">${w.blocks.length} blocks</span><span class="chip sm">about ${estMin(w)} min</span>${s.home?'<span class="chip sm">Home friendly</span>':''}</div>
   <div class="row"><button class="btn out sm" style="flex:1" data-a="ses-prev" data-v="${s.id}">Preview</button><button class="btn sm" style="flex:1" data-a="ses-use" data-v="${s.id}">Use today</button></div></div>`}
 function libSes(){
   const all=[...S.customSessions.map(c=>Object.assign({},c,{by:'You'})),...SESSIONS];
